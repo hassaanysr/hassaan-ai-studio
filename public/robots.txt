@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /workspace
+
+Sitemap: https://ais-pre-zz7bf4ouq54ljdmrevj3xl-113228327188.asia-east1.run.app/sitemap.xml

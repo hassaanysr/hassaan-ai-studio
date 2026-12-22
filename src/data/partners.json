@@ -1,0 +1,224 @@
+{
+  "qsMinds": {
+    "heading": "Building a Network of Expertise.",
+    "established": "December 2026",
+    "founder": "Hassaan Yasir",
+    "founderTitle": "CEO & Founder",
+    "founderImage": "",
+    "summary": "QS Minds is a multidisciplinary business consultation and execution services network connecting vetted professionals across education, industrial marketing, IT, networking, software, and HSE career development.",
+    "vision": "To bridge strategic corporate advisory with hands-on technical and commercial execution—enabling industrial enterprises, training institutions, and growth-focused businesses to access specialised expertise without fragmented vendor management.",
+    "heroVideoUrl": "/assets/qs-minds-header-bg.mp4",
+    "contact": {
+      "email": "info@qsminds.com",
+      "linkedinUrl": "https://www.linkedin.com/company/qs-minds",
+      "linkedinLabel": "QS Minds LinkedIn",
+      "whatsappNumber": "+923000000000",
+      "whatsappDisplay": "+92 300 0000000",
+      "instagramUrl": "",
+      "facebookUrl": "",
+      "websiteUrl": ""
+    },
+    "visionaryMinds": [
+      {
+        "id": "mind-hassaan",
+        "name": "Hassaan Yasir",
+        "role": "CEO & Founder",
+        "domain": "Industrial Marketing & Business Strategy",
+        "introduction": "Industrial marketing consultant and ITU Lahore graduate leading QS Minds across B2B positioning, trade exhibitions, and cross-border OEM growth.",
+        "portraitImage": "",
+        "linkedinUrl": "https://www.linkedin.com/in/hassaan-yasir-placeholder",
+        "initials": "HY"
+      },
+      {
+        "id": "mind-2",
+        "name": "Co-Strategist · Industrial & Commercial",
+        "role": "Director of Commercial Advisory",
+        "domain": "B2B Growth & Institutional Outreach",
+        "introduction": "Specialising in industrial market development, corporate partnerships, and structured B2B client acquisition across manufacturing and education.",
+        "portraitImage": "",
+        "linkedinUrl": "",
+        "initials": "CA"
+      },
+      {
+        "id": "mind-3",
+        "name": "Principal Lead · IT & Networking",
+        "role": "Head of Systems & Infrastructure",
+        "domain": "IT, Networking & Software Delivery",
+        "introduction": "Architecting reliable enterprise connectivity, workplace IT environments, and custom automation workflows tailored for industrial enterprises.",
+        "portraitImage": "",
+        "linkedinUrl": "",
+        "initials": "IT"
+      },
+      {
+        "id": "mind-4",
+        "name": "Lead Specialist · HSE & Training",
+        "role": "Head of HSE & Career Development",
+        "domain": "QHSE Qualifications & Gulf Pathways",
+        "introduction": "Guiding institutional certification programs, occupational safety training frameworks, and Gulf-focused technical career readiness.",
+        "portraitImage": "",
+        "linkedinUrl": "",
+        "initials": "HS"
+      }
+    ],
+    "areasOfExpertise": [
+      {
+        "title": "Industrial Marketing",
+        "description": "B2B machinery positioning, technical product catalogues, exhibition communication, and distributor enablement."
+      },
+      {
+        "title": "Education & Training",
+        "description": "Institutional branding, curriculum positioning, international certification outreach, and student acquisition strategy."
+      },
+      {
+        "title": "HSE Career Development",
+        "description": "QHSE training promotion, safety credential positioning, and Gulf-focused professional career pathways."
+      },
+      {
+        "title": "Information Technology",
+        "description": "Digital infrastructure advisory, workplace systems integration, and practical business technology deployment."
+      },
+      {
+        "title": "Networking Infrastructure",
+        "description": "Enterprise connectivity planning, technical vendor alignment, and operational reliability consulting."
+      },
+      {
+        "title": "Software & Automation",
+        "description": "Custom business workflows, web platforms, and practical AI and process automation solutions."
+      }
+    ],
+    "executionModel": [
+      {
+        "step": "01",
+        "title": "Diagnostic & Commercial Alignment",
+        "description": "Executive consultation to define business objectives, market positioning gaps, and operational requirements."
+      },
+      {
+        "step": "02",
+        "title": "Multidisciplinary Team Assembly",
+        "description": "Pairing strategic oversight with domain specialists across marketing, IT, software, networking, or HSE education."
+      },
+      {
+        "step": "03",
+        "title": "Structured Execution & Delivery",
+        "description": "Single-point accountability from strategy through implementation, documentation, and measurable market rollout."
+      }
+    ]
+  },
+  "trustedByHeading": "Work trusted by teams at",
+  "trustedLogos": [
+    {
+      "id": "trust-dgtech",
+      "name": "DG Tech Machinery",
+      "logo": ""
+    },
+    {
+      "id": "trust-sound",
+      "name": "SOUND Machinery",
+      "logo": ""
+    },
+    {
+      "id": "trust-victor",
+      "name": "VICTOR Machinery",
+      "logo": ""
+    },
+    {
+      "id": "trust-lisong",
+      "name": "LiSong Machinery",
+      "logo": ""
+    },
+    {
+      "id": "trust-iicc",
+      "name": "IICC Global",
+      "logo": ""
+    },
+    {
+      "id": "trust-qsminds",
+      "name": "QS Minds",
+      "logo": ""
+    }
+  ],
+  "marketedBrands": [
+    {
+      "id": "brand-dgtech",
+      "name": "DG Tech Machinery",
+      "sector": "Industrial Machinery & Manufacturing Supply",
+      "scope": "B2B machinery positioning across 15+ product lines, trade show branding, and technical product catalogues.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "brand-iicc",
+      "name": "IICC",
+      "sector": "QHSE Education & International Recruitment",
+      "scope": "International certification campaigns, institutional positioning, and Gulf recruitment marketing.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "brand-qsminds",
+      "name": "QS Minds",
+      "sector": "Business Consulting & Execution Network",
+      "scope": "Corporate identity, multidisciplinary consulting architecture, and B2B service launch.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "brand-campus-solutions",
+      "name": "Campus Solutions",
+      "sector": "Educational Support & B2B Services",
+      "scope": "Corporate branding framework, student service outreach, and digital presentation design.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "brand-zylo",
+      "name": "Zylo Sustainable Cutlery",
+      "sector": "Sustainable Consumer & Packaging Venture",
+      "scope": "Hult Prize 2025 venture positioning, sustainability brand narrative, and commercial pitch deck.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "brand-chinese-oems",
+      "name": "Chinese OEM Machinery Partners",
+      "sector": "Cross-Border Industrial Equipment",
+      "scope": "Market communication and specification catalogue standardisation for ~10 manufacturing partners.",
+      "logo": "",
+      "website": ""
+    }
+  ],
+  "businessPartnerNetwork": [
+    {
+      "id": "partner-chinese-oems",
+      "name": "Chinese Industrial Machinery Manufacturers",
+      "sector": "Industrial Equipment & OEM Manufacturing",
+      "relationship": "Approximately 10 manufacturing partners supported across product positioning, technical catalogues, and Pakistan market communication.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "partner-dgtech",
+      "name": "DG Tech Machinery",
+      "sector": "Industrial Machinery Supply",
+      "relationship": "Core industrial marketing portfolio spanning 15+ product lines and major national trade exhibitions.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "partner-iicc",
+      "name": "IICC",
+      "sector": "QHSE Education & International Certifications",
+      "relationship": "Education marketing, international certification campaigns, and Gulf recruitment outreach.",
+      "logo": "",
+      "website": ""
+    },
+    {
+      "id": "partner-tech-associates",
+      "name": "IT, Networking & Software Associates",
+      "sector": "Technology & Systems Execution",
+      "relationship": "Collaborative specialist network within QS Minds delivering IT, infrastructure, and software execution.",
+      "logo": "",
+      "website": ""
+    }
+  ]
+}

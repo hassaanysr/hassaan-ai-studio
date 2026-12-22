@@ -1,0 +1,80 @@
+[
+  {
+    "id": "industrial-marketing",
+    "number": "01",
+    "title": "Industrial Marketing",
+    "shortDescription": "Strategic B2B marketing built for machinery suppliers, manufacturing plants, and industrial engineering firms.",
+    "overview": "Industrial buyers evaluate technical reliability, lifecycle performance, and supplier credibility. I structure industrial marketing programmes that translate complex machinery specifications into clear commercial value for plant owners, procurement teams, and regional distributors.",
+    "capabilities": [
+      "B2B marketing strategy",
+      "Industrial product positioning",
+      "Machinery marketing",
+      "Manufacturer and distributor marketing"
+    ]
+  },
+  {
+    "id": "corporate-branding",
+    "number": "02",
+    "title": "Corporate Branding",
+    "shortDescription": "Structured corporate identity systems, technical catalogues, and executive communication assets.",
+    "overview": "Industrial and B2B enterprises require disciplined documentation that commands trust during high-value negotiations. I develop cohesive company profiles, technical product catalogues, and corporate presentations tailored for both local decision-makers and international partners.",
+    "capabilities": [
+      "Company profiles",
+      "Product catalogues",
+      "Corporate presentations",
+      "Marketing collateral"
+    ]
+  },
+  {
+    "id": "exhibition-marketing",
+    "number": "03",
+    "title": "Exhibition Marketing",
+    "shortDescription": "End-to-end trade show branding, booth communication, and visitor conversion campaigns.",
+    "overview": "Industry exhibitions represent concentrated opportunities to engage buyers and showcase running machinery. Having managed marketing across 5 industrial exhibitions, I align pre-event outreach, physical booth communication, and post-event follow-up into a single commercial workflow.",
+    "capabilities": [
+      "Exhibition branding",
+      "Booth communication",
+      "Promotional campaigns",
+      "Pre-event and post-event marketing"
+    ]
+  },
+  {
+    "id": "digital-marketing",
+    "number": "04",
+    "title": "Digital Marketing",
+    "shortDescription": "Targeted B2B digital visibility, LinkedIn executive presence, and structured lead generation.",
+    "overview": "Digital channels in industrial and corporate sectors must prioritise credibility over noise. I manage LinkedIn marketing, corporate content development, and B2B lead pipelines designed to reach procurement officers, engineers, and business directors.",
+    "capabilities": [
+      "LinkedIn marketing",
+      "Social media management",
+      "B2B lead generation",
+      "Corporate content development"
+    ]
+  },
+  {
+    "id": "business-consulting",
+    "number": "05",
+    "title": "Business Consulting",
+    "shortDescription": "Commercial advisory, market positioning, and practical AI and workflow automation integration.",
+    "overview": "Through independent consulting and QS Minds, I advise growing organisations on market positioning, business development structure, and practical technology adoption—including AI-assisted workflows and operational automation that reduce manual friction.",
+    "capabilities": [
+      "Marketing consultation",
+      "Business development",
+      "Market positioning",
+      "AI and automation integration"
+    ]
+  },
+  {
+    "id": "education-recruitment-marketing",
+    "number": "06",
+    "title": "Education and Recruitment Marketing",
+    "shortDescription": "Institutional branding, QHSE certification campaigns, and Gulf-focused talent marketing.",
+    "overview": "Training institutes and international placement initiatives depend on institutional trust and accurate qualification messaging. I build targeted outreach systems for technical training centres, international certification tracks, and Gulf recruitment campaigns.",
+    "capabilities": [
+      "Training institute marketing",
+      "International certification campaigns",
+      "Gulf recruitment campaigns",
+      "Institutional branding"
+    ]
+  }
+]

@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSectionId(sectionId) {
+      return isValidId(sectionId) &&
+        sectionId in ['profile', 'projects', 'services', 'credentials', 'partners', 'siteConfig'];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn() &&
+        request.auth.token.email == 'hassaan.ysr@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function isValidSectionPayload(data, sectionId) {
+      return data.keys().hasAll(['section', 'data', 'updatedAt']) &&
+        data.keys().hasOnly(['section', 'data', 'updatedAt']) &&
+        data.section is string &&
+        data.section.size() <= 32 &&
+        data.section == sectionId &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time &&
+        (
+          (sectionId in ['projects', 'services'] &&
+            data.data is list &&
+            data.data.size() <= 100 &&
+            (data.data.size() == 0 || data.data[0] is map)) ||
+          (!(sectionId in ['projects', 'services']) &&
+            data.data is map &&
+            data.data.keys().size() <= 64)
+        );
+    }
+
+    function isValidMediaPayload(data, mediaId) {
+      return data.keys().hasAll(['id', 'kind', 'dataUrl', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'kind', 'dataUrl', 'updatedAt']) &&
+        data.id is string &&
+        data.id == mediaId &&
+        data.kind is string &&
+        data.kind in ['image', 'pdf'] &&
+        data.dataUrl is string &&
+        data.dataUrl.size() > 10 &&
+        data.dataUrl.size() <= 920000 &&
+        (
+          data.dataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$') ||
+          data.dataUrl.matches('^data:application/pdf;base64,[A-Za-z0-9+/=]+$')
+        ) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    match /site_content/{sectionId} {
+      allow get: if isValidSectionId(sectionId);
+      allow list: if resource.data.section in ['profile', 'projects', 'services', 'credentials', 'partners', 'siteConfig'];
+      allow create: if isOwner() &&
+        isValidSectionId(sectionId) &&
+        isValidSectionPayload(incoming(), sectionId);
+      allow update: if isOwner() &&
+        isValidSectionId(sectionId) &&
+        isValidSectionPayload(incoming(), sectionId) &&
+        incoming().section == existing().section &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['data', 'updatedAt']);
+      allow delete: if isOwner() && isValidSectionId(sectionId);
+    }
+
+    match /site_media/{mediaId} {
+      allow get: if isValidId(mediaId);
+      allow list: if isOwner();
+      allow create: if isOwner() &&
+        isValidId(mediaId) &&
+        isValidMediaPayload(incoming(), mediaId);
+      allow update: if isOwner() &&
+        isValidId(mediaId) &&
+        isValidMediaPayload(incoming(), mediaId) &&
+        incoming().id == existing().id &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'dataUrl', 'updatedAt']);
+      allow delete: if isOwner() && isValidId(mediaId);
+    }
+  }
+}

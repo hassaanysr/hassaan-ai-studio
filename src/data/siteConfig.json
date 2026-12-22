@@ -1,0 +1,166 @@
+{
+  "siteName": "Hassaan's AI Studio for Industrial Marketing",
+  "siteTitleSuffix": "Hassaan's AI Studio for Industrial Marketing",
+  "brandingVersion": 2,
+  "primaryTagline": "Bridging Industry, Marketing & Technology.",
+  "secondaryTagline": "Transforming industrial expertise into business growth.",
+  "copyrightHolder": "Hassaan Yasir",
+  "location": "Pakistan",
+  "availabilityNotice": "Available for industrial marketing projects, business consultations, corporate collaborations, and international remote opportunities.",
+  "contact": {
+    "email": "contact@hassaanyasir.example.com",
+    "emailNote": "Update corporate contact details in Content Studio",
+    "linkedinUrl": "https://www.linkedin.com/in/hassaan-yasir-placeholder",
+    "linkedinLabel": "LinkedIn Profile",
+    "whatsappNumber": "+923000000000",
+    "whatsappDisplay": "+92 300 0000000"
+  },
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "About", "path": "/about" },
+    { "label": "Services", "path": "/services" },
+    { "label": "Projects", "path": "/projects" },
+    { "label": "Credentials", "path": "/credentials" },
+    { "label": "Contact", "path": "/contact" }
+  ],
+  "primaryCta": {
+    "label": "Discuss a Project",
+    "path": "/contact"
+  },
+  "logo3d": {
+    "frontText": "HY",
+    "backText": "AI",
+    "rightText": "",
+    "leftText": "",
+    "prismFrontText": "QS",
+    "prismBackText": "HY",
+    "prismLabel": "AI STUDIO · INDUSTRIAL ARCHITECTURE",
+    "logoImage": "",
+    "theme": "cobalt",
+    "spinSpeed": "normal",
+    "showOrbitalRings": true
+  },
+  "sections": {
+    "home": {
+      "servicesEyebrow": "Client Capabilities & Freelance Sprints",
+      "servicesHeading": "Industrial Marketing Expertise Built for Buyers",
+      "servicesLinkLabel": "All Services",
+      "freelanceBadge": "Freelance Tracks",
+      "freelanceHeading": "Ready-to-Deploy Industrial Marketing Support",
+      "freelanceDiscussLabel": "Discuss a Sprint",
+      "freelanceProposalLabel": "Request Proposal",
+      "freelanceTracks": [
+        {
+          "code": "01",
+          "title": "Technical Product Catalogues & Spec Systems",
+          "timeline": "1–3 Week Sprint",
+          "scope": "OEM datasheets transformed into buyer-ready B2B digital and print sales catalogues."
+        },
+        {
+          "code": "02",
+          "title": "Exhibition & Machinery Launch Campaigns",
+          "timeline": "Trade Show Cycle",
+          "scope": "Booth messaging, product visuals, and pre/post-show buyer follow-up systems."
+        },
+        {
+          "code": "03",
+          "title": "Fractional Industrial AI Marketing Retainer",
+          "timeline": "Monthly Advisory",
+          "scope": "Ongoing B2B LinkedIn authority, AI content workflows, and industrial lead generation."
+        }
+      ],
+      "brandsEyebrow": "Corporate Track Record",
+      "brandsHeading": "Corporate Brands Marketed",
+      "projectsEyebrow": "Proof of Execution",
+      "projectsHeading": "Featured Industrial Case Studies",
+      "visionEyebrow": "Founder's Vision · QS Minds",
+      "visionHeading": "My Vision Behind Building QS Minds",
+      "visionPrimaryLabel": "About Hassaan Yasir",
+      "visionSecondaryLabel": "Collaborate With Us",
+      "ctaEyebrow": "Available for Freelance Industrial Projects",
+      "ctaHeading": "Ready to Market Your Industrial Brand?",
+      "ctaDescription": "Direct engagement for machinery lines, exhibitions, and B2B consulting.",
+      "ctaChatLabel": "Chat with Hassaan",
+      "ctaBriefLabel": "Send Brief",
+      "ctaLinkedinLabel": "LinkedIn"
+    },
+    "about": {
+      "eyebrow": "Executive Profile",
+      "headline": "Bridging Industrial Reality with Strategic Marketing & Technology.",
+      "valueHeading": "Client Value & Positioning",
+      "ctaLabel": "Discuss a Freelance Project",
+      "timelineEyebrow": "Track Record",
+      "timelineHeading": "Professional & Academic Timeline"
+    },
+    "servicesPage": {
+      "eyebrow": "Studio Capabilities",
+      "headline": "Industrial Marketing & B2B Consulting Services",
+      "description": "Focused commercial strategy and execution for machinery brands, OEM suppliers, and training institutions.",
+      "processEyebrow": "How We Work",
+      "processHeading": "Three-Step Engagement Model",
+      "processSteps": [
+        {
+          "step": "01",
+          "title": "Commercial Audit",
+          "description": "Align machinery specs, buyer pain points, and target export or local markets."
+        },
+        {
+          "step": "02",
+          "title": "Technical Collateral",
+          "description": "Produce buyer-ready catalogues, booth messaging, and corporate profiles."
+        },
+        {
+          "step": "03",
+          "title": "Market Rollout",
+          "description": "Launch across exhibitions, LinkedIn, and distributor pipelines with clear ROI."
+        }
+      ],
+      "ctaHeading": "Need a Custom Industrial Scope?",
+      "ctaDescription": "Share your product lines or exhibition schedule to start a project brief.",
+      "ctaButtonLabel": "Discuss a Project"
+    },
+    "projectsPage": {
+      "eyebrow": "Case Studies",
+      "headline": "Industrial & Corporate Project Portfolio",
+      "description": "Selected machinery launches, exhibitions, technical catalogues, and brand builds.",
+      "searchPlaceholder": "Search machinery, client, or deliverable..."
+    },
+    "credentialsPage": {
+      "eyebrow": "Verified Record",
+      "headline": "Credentials & Industry Experience",
+      "description": "Verified university education, certifications, trade exhibitions, and industrial experience."
+    },
+    "contactPage": {
+      "eyebrow": "Project & Corporate Inquiries",
+      "headline": "Discuss a Project",
+      "formHeading": "Prepare Your Project Brief",
+      "formDescription": "Completing this brief formats a structured inquiry for your default email application, or lets you send directly via Gmail when signed in with Google.",
+      "channelsHeading": "Direct Executive Channels",
+      "channelsDescription": "Reach out directly through corporate email, LinkedIn, or WhatsApp for consulting and project inquiries.",
+      "engagementHeading": "Engagement Scope",
+      "engagementItems": [
+        "Industrial marketing & B2B machinery positioning",
+        "Exhibition communication & product catalogues",
+        "Corporate collaborations via QS Minds",
+        "International remote consulting opportunities"
+      ]
+    },
+    "seo": {
+      "homeTitle": "Hassaan's AI Studio for Industrial Marketing | Hassaan Yasir",
+      "homeDescription": "Hire Hassaan Yasir for B2B industrial marketing, technical machinery catalogues, and trade exhibition campaigns. Open for freelance industrial projects.",
+      "homeKeywords": "Industrial Marketing Consultant, AI Studio for Industrial Marketing, B2B Machinery Marketing, Freelance Industrial Marketing, Hassaan Yasir",
+      "aboutTitle": "About Hassaan Yasir | Industrial Marketing Consultant",
+      "aboutDescription": "Industrial marketing expertise across machinery lines, ITU Lahore Management & Technology background, and QS Minds leadership.",
+      "servicesTitle": "Industrial Marketing & Consulting Services | Hassaan Yasir",
+      "servicesDescription": "B2B industrial marketing, corporate branding, exhibition campaigns, digital lead generation, and consulting for machinery and institutional clients.",
+      "projectsTitle": "Industrial Marketing Case Studies & Projects | Hassaan Yasir",
+      "projectsDescription": "Explore industrial machinery campaigns, national exhibitions, technical product catalogues, and corporate branding projects by Hassaan Yasir.",
+      "credentialsTitle": "Credentials & Certifications | Hassaan Yasir",
+      "credentialsDescription": "ITU Lahore BS Management & Technology, Google/Meta/Microsoft certifications, industrial exhibitions, and QS Minds leadership by Hassaan Yasir.",
+      "qsMindsTitle": "QS Minds — Business Consultation & Execution Network | Hassaan Yasir",
+      "qsMindsDescription": "QS Minds connects verified specialists across industrial marketing, education, HSE training, IT, networking, and software for corporate execution.",
+      "contactTitle": "Contact & Project Brief | Hassaan Yasir",
+      "contactDescription": "Start a freelance industrial marketing project brief, exhibition campaign, or QS Minds corporate consultation with Hassaan Yasir."
+    }
+  }
+}

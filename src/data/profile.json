@@ -1,0 +1,156 @@
+{
+  "name": "Hassaan Yasir",
+  "title": "Industrial Marketing Consultant",
+  "leadershipRole": "CEO & Founder of QS Minds",
+  "education": "BS Management & Technology, Information Technology University of the Punjab, Lahore",
+  "location": "Pakistan",
+  "availability": "Industrial marketing projects, business consultations, corporate collaborations and international remote opportunities.",
+  "primaryTagline": "Bridging Industry, Marketing & Technology.",
+  "secondaryTagline": "Transforming industrial expertise into business growth.",
+  "heroDescription": "Industrial marketing consultant turning complex machinery specs, trade exhibitions, and B2B buyer journeys into clear commercial growth.",
+  "heroAvailabilityLabel": "Open for Freelance Industrial Projects",
+  "heroSpecialties": [
+    "01. Machinery Positioning",
+    "02. AI-Assisted OEM Catalogues",
+    "03. Exhibition & B2B Funnels"
+  ],
+  "heroPrimaryCtaLabel": "Start an Industrial Project",
+  "heroChatCtaLabel": "Chat & Discuss",
+  "heroSlideshowIntervalMs": 4500,
+  "heroSlides": [
+    {
+      "id": "slide-machinery",
+      "title": "DG Tech Machinery — 15+ OEM Product Lines",
+      "subtitle": "Multi-line industrial machinery positioning & factory OEM marketing alignment.",
+      "category": "Industrial Marketing",
+      "image": "/src/assets/images/project_industrial_machinery_1797403061670.jpg",
+      "link": "/projects/dg-tech-machinery-portfolio"
+    },
+    {
+      "id": "slide-exhibition",
+      "title": "3P Pakistan Karachi & Textile Asia 2025",
+      "subtitle": "High-impact trade exhibition communication and B2B buyer follow-up systems.",
+      "category": "Trade Exhibitions",
+      "image": "/src/assets/images/project_exhibition_pavilion_1797403061137.jpg",
+      "link": "/projects/3p-pakistan-karachi-2025"
+    },
+    {
+      "id": "slide-catalogues",
+      "title": "AI-Assisted OEM Technical Catalogues",
+      "subtitle": "Transforming complex machinery datasheets into print & digital buyer catalogues.",
+      "category": "Technical Documentation",
+      "image": "/src/assets/images/project_catalogue_design_1797403062892.jpg",
+      "link": "/projects/industrial-product-catalogue-development"
+    },
+    {
+      "id": "slide-engineering",
+      "title": "SOUND & VICTOR Precision Machinery Campaigns",
+      "subtitle": "Cross-border industrial branding for extrusion and blow molding equipment.",
+      "category": "OEM Launch",
+      "image": "/src/assets/images/project_blow_molding_tech_1797403061805.jpg",
+      "link": "/projects/sound-machinery-dp-series"
+    },
+    {
+      "id": "slide-qsminds",
+      "title": "QS Minds — Business Consulting Venture",
+      "subtitle": "Multidisciplinary advisory linking strategy, IT, HSE, and industrial execution.",
+      "category": "Corporate Consulting",
+      "image": "/src/assets/images/project_qs_minds_consultancy_1797403062409.jpg",
+      "link": "/qs-minds"
+    }
+  ],
+  "portraitImage": "",
+  "portraitAlt": "Hassaan Yasir — Industrial Marketing Consultant and CEO & Founder of QS Minds",
+  "cvUrl": "",
+  "cvLabel": "Download CV",
+  "achievements": [
+    {
+      "value": "18 Months",
+      "label": "Industrial Marketing Experience",
+      "detail": "B2B machinery positioning, technical catalogues, and manufacturer communication."
+    },
+    {
+      "value": "5 Exhibitions",
+      "label": "Industry Exhibitions",
+      "detail": "Exhibition branding, booth communication, and on-ground trade show marketing."
+    },
+    {
+      "value": "~10 Partners",
+      "label": "Chinese Manufacturing Partners",
+      "detail": "Cross-border OEM marketing coordination for industrial machinery lines."
+    },
+    {
+      "value": "15+ Lines",
+      "label": "Industrial Product Lines",
+      "detail": "Extrusion, blow molding, injection, and packaging machinery portfolios."
+    }
+  ],
+  "aboutSummary": [
+    "My career sits at the intersection of industrial machinery markets, structured corporate communication, and practical technology execution. Educated in Management & Technology at the Information Technology University of the Punjab (ITU), Lahore, I approach marketing as a measurable commercial function grounded in how manufacturing, engineering, and B2B procurement actually operate.",
+    "Through hands-on industrial marketing work at DG Tech Machinery and direct coordination with Chinese industrial machinery manufacturers, I have built technical product catalogues, exhibition campaigns, and B2B positioning systems for complex capital equipment.",
+    "Today, alongside ongoing involvement in QHSE training, international certifications, and Gulf-focused recruitment marketing, I lead QS Minds—a multidisciplinary business consulting and execution network established in December 2026."
+  ],
+  "timeline": [
+    {
+      "period": "Academic Foundation",
+      "role": "BS Management & Technology",
+      "organisation": "Information Technology University of the Punjab (ITU), Lahore",
+      "description": "Completed undergraduate degree combining management strategy, enterprise operations, and modern technology systems.",
+      "icon": "graduation",
+      "logoImage": "",
+      "highlights": [
+        "Cross-disciplinary grounding in business management and technology implementation.",
+        "Academic and venture leadership including Zylo sustainable product development."
+      ]
+    },
+    {
+      "period": "Professional Learning",
+      "role": "Industry Certifications & Continuous Upskilling",
+      "organisation": "Google, Meta & Microsoft",
+      "description": "Completed professional learning tracks from Google, Meta, and Microsoft covering digital marketing, business tools, and modern digital workflows.",
+      "icon": "award",
+      "logoImage": "",
+      "highlights": [
+        "Structured digital strategy and analytics frameworks.",
+        "Applied workplace productivity and digital campaign execution."
+      ]
+    },
+    {
+      "period": "Industrial Marketing Tenure",
+      "role": "Industrial Marketing — Capital Equipment & OEM Lines",
+      "organisation": "DG Tech Machinery",
+      "description": "Led B2B industrial marketing initiatives across 15+ machinery product lines and coordinated brand and product communication with approximately 10 Chinese manufacturing partners.",
+      "icon": "factory",
+      "logoImage": "",
+      "highlights": [
+        "Executed corporate branding, technical product catalogues, and B2B machinery positioning.",
+        "Managed exhibition marketing and booth communication across 5 industry trade shows, including 3P Pakistan Karachi 2025 and Textile Asia Lahore 2025.",
+        "Produced dedicated machinery campaigns for SOUND Machinery, VICTOR Machinery, and LiSong Machinery."
+      ]
+    },
+    {
+      "period": "Current Industry Engagement",
+      "role": "QHSE Training, Certifications & Gulf Recruitment Marketing",
+      "organisation": "IICC & Institutional Sector",
+      "description": "Supporting institutional branding, QHSE training promotion, international certification campaigns, and Gulf-focused recruitment marketing initiatives.",
+      "icon": "shield",
+      "logoImage": "",
+      "highlights": [
+        "Positioning training programmes and international HSE qualifications for regional and Gulf career pathways.",
+        "Developing structured digital lead generation and corporate communication systems."
+      ]
+    },
+    {
+      "period": "Established December 2026",
+      "role": "CEO & Founder",
+      "organisation": "QS Minds",
+      "description": "Founded QS Minds as a multidisciplinary business consultation and execution services network connecting specialists across education, industrial marketing, IT, networking, software, and HSE career development.",
+      "icon": "building",
+      "logoImage": "",
+      "highlights": [
+        "Executive leadership, business development, and client strategy.",
+        "Structuring collaborative delivery models uniting domain consultants with technical execution."
+      ]
+    }
+  ]
+}

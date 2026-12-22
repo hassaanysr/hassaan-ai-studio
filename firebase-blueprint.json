@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "SiteContentSection": {
+      "title": "SiteContentSection",
+      "description": "A published website content section (profile, projects, services, credentials, partners, or siteConfig) authored by the site owner.",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "enum": ["profile", "projects", "services", "credentials", "partners", "siteConfig"],
+          "description": "Section identifier matching the document ID."
+        },
+        "data": {
+          "type": "object",
+          "description": "Structured content payload for the section."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest owner publish."
+        }
+      },
+      "required": ["section", "data", "updatedAt"]
+    },
+    "SiteMediaAsset": {
+      "title": "SiteMediaAsset",
+      "description": "An uploaded image or PDF asset embedded in portfolio sections, stored separately so content sections stay compact.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Deterministic asset identifier matching the document ID."
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "pdf"],
+          "description": "Media asset type."
+        },
+        "dataUrl": {
+          "type": "string",
+          "description": "Base64 data URL of the compressed image or PDF document."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the asset upload."
+        }
+      },
+      "required": ["id", "kind", "dataUrl", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_content/{sectionId}": {
+      "schema": { "$ref": "#/entities/SiteContentSection" },
+      "description": "Publicly readable corporate portfolio content sections writable strictly by the verified site owner."
+    },
+    "/site_media/{mediaId}": {
+      "schema": { "$ref": "#/entities/SiteMediaAsset" },
+      "description": "Individual image and PDF assets referenced by ID from site_content, readable by document ID and writable strictly by the verified site owner."
+    }
+  }
+}
