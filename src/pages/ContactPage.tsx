@@ -27,7 +27,10 @@ export function ContactPage() {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const assessmentBrief = typeof location.state?.assessmentBrief === 'string' ? location.state.assessmentBrief.slice(0, 10000) : '';
-  const initialService = searchParams.get('service') || services[0]?.title || '';
+  const requestedService = searchParams.get('service');
+  const isStudioInquiry = searchParams.get('from') === 'studio' || requestedService === BUSINESS_ASSESSMENT_SERVICE || requestedService?.startsWith('AI Studio — ');
+  const visibleServices = isStudioInquiry ? services.filter(service => !['business-consulting', 'education-recruitment-marketing'].includes(service.id)) : services;
+  const initialService = requestedService || visibleServices[0]?.title || '';
   const { isOwner, needsAuth, token, signIn, isSigningIn, invalidateToken } =
     useWorkspaceAuth();
 
@@ -48,7 +51,7 @@ export function ContactPage() {
   const seo = sections.seo;
 
   usePageMeta({
-    title: seo.contactTitle,
+    title: isStudioInquiry ? 'Contact Industrial AI Studio' : seo.contactTitle,
     description: seo.contactDescription,
     keywords: 'Hire Industrial Marketing Consultant, Project Brief, B2B Marketing Contact, Hassaan Yasir',
   });
@@ -152,27 +155,27 @@ export function ContactPage() {
   return (
     <div>
       {/* Header */}
-      <section className="studio-cad-surface border-b border-slate-200 bg-[#F1F5F9] py-14 lg:py-20">
+      <section className="studio-cad-surface border-b border-slate-200 bg-[#F1F5F9] py-7 sm:py-10">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#2563EB]">
-            {contactCopy.eyebrow}
+            {isStudioInquiry ? 'Industrial AI Studio' : 'Hassaan Yasir'}
           </p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#0B1930] [text-wrap:balance] sm:text-4xl lg:text-5xl">
-            {contactCopy.headline}
+            {isStudioInquiry ? 'Let’s discuss your business project.' : contactCopy.headline}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155]">
-            {siteConfig.availabilityNotice}
+            {isStudioInquiry ? 'Tell us what you need. We’ll use your brief to discuss the right solution.' : siteConfig.availabilityNotice}
           </p>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="bg-white py-14 lg:py-20">
+      <section className="bg-white py-7 sm:py-10">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <RevealOnScroll className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <RevealOnScroll className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* Inquiry Form Builder */}
             <div className="lg:col-span-7">
-              <div className="border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="border border-slate-200 bg-white p-4 sm:p-6">
                 <h2 className="font-display text-xl font-bold text-[#0B1930]">
                   {contactCopy.formHeading}
                 </h2>
@@ -196,7 +199,7 @@ export function ContactPage() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                       />
                     </div>
 
@@ -214,7 +217,7 @@ export function ContactPage() {
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="Organisation or company"
-                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -234,7 +237,7 @@ export function ContactPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                       />
                     </div>
 
@@ -249,18 +252,15 @@ export function ContactPage() {
                         id="required-service"
                         value={requiredService}
                         onChange={(e) => setRequiredService(e.target.value)}
-                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 bg-white px-3.5 text-sm text-[#0B1930] focus:border-[#2563EB] focus:outline-none"
+                        className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 bg-white px-3.5 text-base sm:text-sm text-[#0B1930] focus:border-[#2563EB] focus:outline-none"
                       >
-                        {services.map((service) => (
+                        {visibleServices.map((service) => (
                           <option key={service.id} value={service.title}>
                             {service.title}
                           </option>
                         ))}
-                        <option value={BUSINESS_ASSESSMENT_SERVICE}>{BUSINESS_ASSESSMENT_SERVICE}</option>
-                        {siteConfig.sections!.aiStudio.tools.map(tool => <option key={tool.id} value={'AI Studio — ' + tool.title}>{'AI Studio — ' + tool.title}</option>)}
-                        <option value="QS Minds Corporate Collaboration">
-                          QS Minds Corporate Collaboration
-                        </option>
+                        {isStudioInquiry && <><option value={BUSINESS_ASSESSMENT_SERVICE}>{BUSINESS_ASSESSMENT_SERVICE}</option>
+                        {siteConfig.sections!.aiStudio.tools.map(tool => <option key={tool.id} value={'AI Studio — ' + tool.title}>{'AI Studio — ' + tool.title}</option>)}</>}
                         <option value="General Executive Consultation">
                           General Executive Consultation
                         </option>
@@ -281,7 +281,7 @@ export function ContactPage() {
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
                       placeholder="e.g., Scope-based / Retainer / International Project"
-                      className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
+                      className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                     />
                   </div>
 
@@ -299,7 +299,7 @@ export function ContactPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Outline your product lines, exhibition dates, target market, or consulting objectives..."
-                      className="mt-1.5 w-full rounded-sm border border-slate-300 p-3.5 text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
+                      className="mt-1.5 w-full rounded-sm border border-slate-300 p-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                     />
                   </div>
 
@@ -362,7 +362,7 @@ export function ContactPage() {
 
             {/* Direct Contact Channels & Workspace Access */}
             <aside className="space-y-6 lg:col-span-5">
-              <div className="border border-slate-200 bg-[#F1F5F9] p-6 sm:p-8">
+              <div className="border border-slate-200 bg-[#F1F5F9] p-4 sm:p-6">
                 <h2 className="font-display text-lg font-bold text-[#0B1930]">
                   {contactCopy.channelsHeading}
                 </h2>
@@ -386,7 +386,7 @@ export function ContactPage() {
                     </div>
                   </a>
 
-                  <a
+                  {!isStudioInquiry && <a
                     href={sanitizeSafeUrl(siteConfig.contact.linkedinUrl) || '#'}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -401,7 +401,7 @@ export function ContactPage() {
                         {siteConfig.contact.linkedinLabel}
                       </p>
                     </div>
-                  </a>
+                  </a>}
 
                   <a
                     href={`https://wa.me/${whatsappDigits}`}
@@ -423,7 +423,7 @@ export function ContactPage() {
               </div>
 
               {isOwner && (
-                <div className="border border-slate-200 bg-white p-6 sm:p-8">
+                <div className="border border-slate-200 bg-white p-4 sm:p-6">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-4 w-4 text-[#2563EB]" />
                     <h3 className="font-display text-base font-bold text-[#0B1930]">
@@ -453,7 +453,7 @@ export function ContactPage() {
                 </div>
               )}
 
-              <div className="border border-slate-200 bg-[#0B1930] p-6 text-white sm:p-8">
+              {!isStudioInquiry && <div className="border border-slate-200 bg-[#0B1930] p-6 text-white sm:p-8">
                 <h3 className="font-display text-base font-bold text-white">
                   {contactCopy.engagementHeading}
                 </h3>
@@ -468,7 +468,7 @@ export function ContactPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div>}
             </aside>
           </RevealOnScroll>
         </div>

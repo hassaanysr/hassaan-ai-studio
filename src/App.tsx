@@ -3,26 +3,26 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SiteContentProvider, useSiteContent } from './context/SiteContentContext';
 import { WorkspaceAuthProvider } from './context/WorkspaceAuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Executive3DLoader } from './components/Executive3DLoader';
 import { Layout } from './components/Layout';
-import { BusinessAssessmentPage } from './pages/BusinessAssessmentPage';
+const BusinessAssessmentPage = lazy(() => import('./pages/BusinessAssessmentPage').then(module => ({ default: module.BusinessAssessmentPage })));
 import { AIStudioPage } from './pages/AIStudioPage';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { QsMindsPage } from './pages/QsMindsPage';
-import { CredentialsPage } from './pages/CredentialsPage';
-import { ContactPage } from './pages/ContactPage';
-import { WorkspacePage } from './pages/WorkspacePage';
-import { ContentStudioPage } from './pages/ContentStudioPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+const AboutPage = lazy(() => import('./pages/AboutPage').then(module => ({ default: module.AboutPage })));
+const ServicesPage = lazy(() => import('./pages/ServicesPage').then(module => ({ default: module.ServicesPage })));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(module => ({ default: module.ProjectsPage })));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(module => ({ default: module.ProjectDetailPage })));
+const QsMindsPage = lazy(() => import('./pages/QsMindsPage').then(module => ({ default: module.QsMindsPage })));
+const CredentialsPage = lazy(() => import('./pages/CredentialsPage').then(module => ({ default: module.CredentialsPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then(module => ({ default: module.ContactPage })));
+const WorkspacePage = lazy(() => import('./pages/WorkspacePage').then(module => ({ default: module.WorkspacePage })));
+const ContentStudioPage = lazy(() => import('./pages/ContentStudioPage').then(module => ({ default: module.ContentStudioPage })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(module => ({ default: module.NotFoundPage })));
 
 function AppRoutes() {
   const { isInitialLoading } = useSiteContent();
@@ -35,11 +35,12 @@ function AppRoutes() {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const duration = prefersReducedMotion ? 320 : 1200;
+    const duration = prefersReducedMotion ? 0 : 320;
     const timer = window.setTimeout(() => {
       setMinDelayDone(true);
     }, duration);
-    return () => window.clearTimeout(timer);
+    const maxTimer = window.setTimeout(() => setDismissed(true), prefersReducedMotion ? 0 : 650);
+    return () => { window.clearTimeout(timer); window.clearTimeout(maxTimer); };
   }, []);
 
   useEffect(() => {
@@ -69,6 +70,7 @@ function AppRoutes() {
     <>
       <BrowserRouter>
         <Layout>
+          <Suspense fallback={<div role="status" className="mx-auto max-w-[1050px] px-4 py-10 text-sm text-slate-600">Loading…</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/ai-studio" element={<AIStudioPage />} />
@@ -84,6 +86,7 @@ function AppRoutes() {
             <Route path="/studio" element={<ContentStudioPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+          </Suspense>
         </Layout>
       </BrowserRouter>
 

@@ -100,7 +100,7 @@ export function BusinessAssessmentPage() {
               <div className="mt-6 border-t border-slate-200 pt-5">
                 <h3 className="font-bold text-[#081629]">Turn this into a project brief</h3>
                 <p className="mt-2 text-sm text-slate-600">Review the suggested scope and request a tailored proposal. No payment or commitment is required.</p>
-                <Link to={'/contact?service='+encodeURIComponent(BUSINESS_ASSESSMENT_SERVICE)} state={{assessmentBrief:brief}} className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-3 font-semibold text-white hover:bg-[#1D4ED8]">{studio.proposalLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link to={'/contact?from=studio&service='+encodeURIComponent(BUSINESS_ASSESSMENT_SERVICE)} state={{assessmentBrief:brief}} className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-5 py-3 font-semibold text-white hover:bg-[#1D4ED8]">{studio.proposalLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                 <button type="button" onClick={copyBrief} className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 text-sm font-semibold hover:border-[#2563EB]"><Copy className="h-4 w-4" aria-hidden="true" />{copied?'Brief copied':'Copy project brief'}</button>
                 {copyError && <p role="status" className="mt-2 text-xs text-slate-600">Clipboard unavailable. Use Request a Proposal to review and copy your brief.</p>}
               </div>

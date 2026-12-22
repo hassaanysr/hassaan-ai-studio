@@ -10,23 +10,18 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   const { pathname } = useLocation();
-  const isQsMindsRoute = pathname === '/qs-minds';
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {
-    document.documentElement.dataset.brandMode = isQsMindsRoute
-      ? 'qsminds'
-      : 'portfolio';
-  }, [isQsMindsRoute]);
+    document.documentElement.dataset.brandMode = 'portfolio';
+  }, []);
 
   return (
     <div
-      className={`flex min-h-screen flex-col ${
-        isQsMindsRoute ? 'bg-[#060E1B] text-slate-200' : 'bg-white text-[#334155]'
-      }`}
+      className="flex min-h-screen flex-col bg-white text-[#334155]"
     >
       <a
         href="#main-content"
@@ -44,3 +39,4 @@ export function Layout({ children }: LayoutProps) {
     </div>
   );
 }
+
