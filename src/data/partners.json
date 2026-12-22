@@ -189,35 +189,35 @@
   ],
   "businessPartnerNetwork": [
     {
-      "id": "partner-chinese-oems",
-      "name": "Chinese Industrial Machinery Manufacturers",
-      "sector": "Industrial Equipment & OEM Manufacturing",
-      "relationship": "Approximately 10 manufacturing partners supported across product positioning, technical catalogues, and Pakistan market communication.",
-      "logo": "",
+      "id": "partner-cert2career",
+      "name": "Cert2Career",
+      "sector": "QHSE certifications and overseas careers",
+      "relationship": "Professional certifications and international career opportunities.",
+      "logo": "/assets/images/logos/cert2career.jpg",
       "website": ""
     },
     {
-      "id": "partner-dgtech",
-      "name": "DG Tech Machinery",
-      "sector": "Industrial Machinery Supply",
-      "relationship": "Core industrial marketing portfolio spanning 15+ product lines and major national trade exhibitions.",
-      "logo": "",
+      "id": "partner-campus-solutions",
+      "name": "Campus Solutions",
+      "sector": "Education and institutional supplies",
+      "relationship": "B2B supplies and support services for educational institutions and corporate organisations.",
+      "logo": "/assets/images/logos/campus-solutions.png",
       "website": ""
     },
     {
-      "id": "partner-iicc",
-      "name": "IICC",
-      "sector": "QHSE Education & International Certifications",
-      "relationship": "Education marketing, international certification campaigns, and Gulf recruitment outreach.",
-      "logo": "",
+      "id": "partner-nj-tech",
+      "name": "NJ Tech Laptops",
+      "sector": "IT solutions and imported laptops",
+      "relationship": "IT and laptop supply solutions for education centres, offices and companies.",
+      "logo": "/assets/images/logos/nj-tech.jpeg",
       "website": ""
     },
     {
-      "id": "partner-tech-associates",
-      "name": "IT, Networking & Software Associates",
-      "sector": "Technology & Systems Execution",
-      "relationship": "Collaborative specialist network within QS Minds delivering IT, infrastructure, and software execution.",
-      "logo": "",
+      "id": "partner-impact-engine",
+      "name": "Impact Engine Solutions",
+      "sector": "Operations, project management and compliance",
+      "relationship": "Project portfolio governance, cost optimisation, quality and ISO compliance, and business process improvement.",
+      "logo": "/assets/images/logos/impact-engine.png",
       "website": ""
     }
   ]

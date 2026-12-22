@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ClipboardCheck, FileText, Factory, Workflow } from 'lucide-react';
+import { ArrowRight, ClipboardCheck, FileText, Workflow } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { AIStudioTools } from '../components/AIStudioTools';
 import { CompactDisclosure } from '../components/CompactDisclosure';
-import industrialImage from '../assets/images/project_industrial_machinery_1797403061670.jpg';
+import { LogoProofCarousel } from '../components/LogoProofCarousel';
+import { HeroPortfolioSlideshow } from '../components/HeroPortfolioSlideshow';
 
 export function AIStudioPage() {
   const { content: { siteConfig, services } } = useSiteContent();
@@ -26,12 +27,10 @@ export function AIStudioPage() {
             </div>
             <p className="mt-3 text-xs text-[#93C5FD]">Free self-assessment · No sign-in required</p>
           </div>
-          <div className="relative overflow-hidden rounded-xl border border-[#334B69] bg-[#0B1930]">
-            <img src={industrialImage} alt="Industrial manufacturing machinery" className="h-36 w-full object-cover sm:h-52 lg:h-60" />
-            <div className="flex items-center gap-3 p-3 sm:p-4"><Factory className="h-5 w-5 shrink-0 text-[#38BDF8]" aria-hidden="true"/><p className="text-xs font-medium leading-snug text-slate-200">{studio.description}</p></div>
-          </div>
+          <HeroPortfolioSlideshow industrial />
         </div>
       </section>
+      <LogoProofCarousel mode="industrial" />
       <AIStudioTools full />
       <section className="mx-auto max-w-[1050px] px-4 py-8 sm:px-6 sm:py-10">
         <h2 className="font-display text-2xl font-bold tracking-tight text-[#081629]">How we help your business</h2>

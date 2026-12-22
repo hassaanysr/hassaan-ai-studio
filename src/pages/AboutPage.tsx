@@ -5,6 +5,8 @@ import { useSiteContent } from '../context/SiteContentContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { resolveAssetUrl, sanitizeSafeUrl } from '../lib/mediaUtils';
 import { CompactDisclosure } from '../components/CompactDisclosure';
+import { LogoProofCarousel } from '../components/LogoProofCarousel';
+import { HeroPortfolioSlideshow } from '../components/HeroPortfolioSlideshow';
 
 export function AboutPage() {
   const { content: { profile, projects, partners, siteConfig } } = useSiteContent();
@@ -38,10 +40,12 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <LogoProofCarousel mode="personal" />
       <div className="mx-auto max-w-[1050px] px-4 py-6 sm:px-6 sm:py-9">
         {profile.achievements.length>0 && <section aria-label="Experience highlights" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {profile.achievements.map((item,index)=><div key={index} className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4"><p className="text-xl font-bold tracking-tight text-[#081629] sm:text-2xl">{item.value}</p><p className="mt-1 text-xs font-medium leading-snug text-slate-600">{item.label}</p></div>)}
         </section>}
+        <section className="mt-6"><HeroPortfolioSlideshow /></section>
         <section className="mt-7">
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-display text-xl font-bold text-[#081629] sm:text-2xl">Selected work</h2><Link to="/projects" className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-[#2563EB]">All projects <ArrowRight className="h-4 w-4" aria-hidden="true"/></Link></div>
           <div className="mt-3 grid gap-2 sm:grid-cols-3">

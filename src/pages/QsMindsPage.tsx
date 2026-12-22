@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Building2, Mail, MessageCircle, UserRound } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, UserRound } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { resolveAssetUrl, sanitizeSafeUrl } from '../lib/mediaUtils';
 import { CompactDisclosure } from '../components/CompactDisclosure';
+import { LogoProofCarousel } from '../components/LogoProofCarousel';
 
 const QS_LOGO = '/assets/aistudio/Picture1_b0f49edf.png';
 const QS_POSTER = '/assets/images/qs-minds-hero-poster.jpg';
@@ -33,17 +34,12 @@ export function QsMindsPage() {
           </div>
         </div>
       </section>
+      <LogoProofCarousel mode="partners" />
       <div className="mx-auto max-w-[1050px] px-4 py-7 sm:px-6 sm:py-9">
         <section>
           <h2 className="font-display text-xl font-bold tracking-tight text-[#081629] sm:text-2xl">Why connect with QS Minds?</h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{qsMinds.vision}</p>
           <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">{qsMinds.areasOfExpertise.map(area=><div key={area.title} className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-semibold leading-snug text-[#081629] sm:text-sm">{area.title}</p></div>)}</div>
-        </section>
-        <section className="mt-6">
-          <h2 className="font-display text-xl font-bold text-[#081629] sm:text-2xl">Business partners</h2>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{businessPartnerNetwork.map(partner=><article key={partner.id} className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-3">
-            <div className="flex h-12 items-center justify-center">{partner.logo?<img src={resolveAssetUrl(partner.logo)} alt={partner.name+' logo'} className="max-h-11 max-w-full object-contain" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}}/>:<Building2 className="h-6 w-6 text-[#2563EB]" aria-hidden="true"/>}</div><h3 className="mt-2 text-sm font-semibold leading-snug text-[#081629]">{partner.name}</h3><p className="mt-1 text-xs leading-snug text-slate-600">{partner.sector}</p>
-          </article>)}</div>
         </section>
         <section aria-label="More about QS Minds" className="mt-6 grid gap-2">
           <CompactDisclosure title="Meet our leadership">
