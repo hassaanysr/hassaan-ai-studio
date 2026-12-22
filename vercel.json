@@ -1,5 +1,11 @@
 {
+  "headers": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "hassaan-ai-preview.*\\.vercel\\.app" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/qs-minds", "destination": "/qs-minds/index.html" },
+    { "source": "/ai-studio", "destination": "/index.html" },
+    { "source": "/((?!api/|assets/|src/|about/index.html|qs-minds/index.html|robots.txt|sitemap.xml|favicon.ico).*)", "destination": "/index.html" }
   ]
 }

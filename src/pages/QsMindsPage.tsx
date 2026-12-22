@@ -55,9 +55,6 @@ export function QsMindsPage() {
           <CompactDisclosure title="How we work">
             <div className="grid gap-3 sm:grid-cols-3">{qsMinds.executionModel.map(phase=><article key={phase.step} className="rounded-lg bg-[#F8FAFC] p-3"><h3 className="font-semibold text-[#081629]">{phase.title}</h3><p className="mt-1 text-sm text-slate-600">{phase.description}</p></article>)}</div>
           </CompactDisclosure>
-          <CompactDisclosure title="Partner details">
-            <div className="grid gap-3 sm:grid-cols-2">{businessPartnerNetwork.map(partner=>{const url=sanitizeSafeUrl(partner.website); return <article key={partner.id} className="rounded-lg border border-slate-200 p-3"><h3 className="font-semibold text-[#081629]">{partner.name}</h3><p className="mt-1 text-sm leading-relaxed text-slate-600">{partner.relationship}</p>{url&&<a href={url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[#2563EB]">Visit partner <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true"/></a>}</article>})}</div>
-          </CompactDisclosure>
           {video && <CompactDisclosure title="Discover QS Minds"><video controls preload="none" playsInline poster={QS_POSTER} className="w-full rounded-lg"><source src={video} type="video/mp4"/></video></CompactDisclosure>}
         </section>
         {email && <a href={'mailto:'+email+'?subject='+encodeURIComponent('QS Minds business consultation')} className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#081629] px-5 py-3 text-sm font-semibold text-white sm:w-fit">Discuss a consultation <ArrowRight className="h-4 w-4" aria-hidden="true"/></a>}

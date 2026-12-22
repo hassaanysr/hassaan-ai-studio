@@ -1,0 +1,23 @@
+{
+  "/": {
+    "label": "Industrial AI Studio",
+    "title": "Industrial AI Studio | B2B Marketing & AI Business Solutions",
+    "description": "AI-assisted industrial marketing, technical product catalogues, B2B business assessments and digital growth solutions for manufacturers in Pakistan and abroad.",
+    "keywords": "Industrial AI Studio, industrial marketing Pakistan, B2B marketing, AI business solutions, technical product catalogues, industrial lead generation",
+    "schemaType": "Service"
+  },
+  "/about": {
+    "label": "Hassaan Yasir",
+    "title": "Hassaan Yasir | Industrial Marketing Consultant & Portfolio",
+    "description": "Discover Hassaan Yasir’s industrial marketing portfolio, experience with Chinese machinery manufacturers and Gulf recruitment campaigns, projects and professional credentials.",
+    "keywords": "Hassaan Yasir, industrial marketing consultant, Lahore Pakistan, B2B machinery marketing, industrial marketing portfolio",
+    "schemaType": "Person"
+  },
+  "/qs-minds": {
+    "label": "QS Minds",
+    "title": "QS Minds | Business Consulting & Execution Partners in Pakistan",
+    "description": "Connect with QS Minds for business consultation and execution across education, industrial marketing, HSE, IT, software, networking and operational excellence.",
+    "keywords": "QS Minds, business consulting Pakistan, Lahore business consultants, industrial business services, professional services, execution partners",
+    "schemaType": "Organization"
+  }
+}

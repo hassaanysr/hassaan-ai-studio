@@ -337,6 +337,8 @@ export interface TrustedLogoItem {
   id: string;
   name: string;
   logo: string;
+  website?: string;
+  introduction?: string;
 }
 
 export interface VisionaryMindItem {

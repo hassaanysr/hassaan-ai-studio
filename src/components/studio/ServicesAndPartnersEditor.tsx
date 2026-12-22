@@ -1029,6 +1029,12 @@ export function ServicesAndPartnersEditor({
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
                 </div>
+                <label className="block text-xs font-semibold text-[#0B1930]">Website URL
+                  <input type="url" value={item.website || ''} placeholder="https://..." onChange={e => { const next = [...(partners.trustedLogos || [])]; next[idx] = { ...item, website: e.target.value }; onPartnersChange({ ...partners, trustedLogos: next }); }} className="mt-1 h-9 w-full rounded-sm border border-slate-300 bg-white px-2.5 text-xs" />
+                </label>
+                <label className="block text-xs font-semibold text-[#0B1930]">Short introduction
+                  <textarea rows={2} value={item.introduction || ''} onChange={e => { const next = [...(partners.trustedLogos || [])]; next[idx] = { ...item, introduction: e.target.value }; onPartnersChange({ ...partners, trustedLogos: next }); }} className="mt-1 w-full rounded-sm border border-slate-300 bg-white p-2 text-xs" />
+                </label>
                 <DropZoneField
                   label="Logo File"
                   helperText="Transparent PNG/WebP/SVG works best."
@@ -1315,3 +1321,4 @@ export function ServicesAndPartnersEditor({
     </div>
   );
 }
+

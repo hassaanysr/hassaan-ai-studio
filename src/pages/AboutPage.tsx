@@ -65,9 +65,6 @@ export function AboutPage() {
           <CompactDisclosure title={about.timelineHeading}>
             <div className="space-y-3">{profile.timeline.map((entry,index)=><article key={index} className="rounded-lg border border-slate-200 p-4"><p className="text-xs font-semibold text-[#2563EB]">{entry.period} · {entry.organisation}</p><h3 className="mt-1 font-semibold text-[#081629]">{entry.role}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{entry.description}</p><ul className="mt-2 space-y-1 text-xs text-slate-500">{entry.highlights.map((h,i)=><li key={i}>• {h}</li>)}</ul></article>)}</div>
           </CompactDisclosure>
-          <CompactDisclosure title="Brands and industry experience">
-            <div className="grid gap-3 sm:grid-cols-2">{(partners.marketedBrands||[]).map(brand=><article key={brand.id} className="rounded-lg border border-slate-200 p-3"><div className="flex items-center gap-2">{brand.logo && <img src={resolveAssetUrl(brand.logo)} alt="" loading="lazy" className="h-8 w-14 object-contain" onError={e=>{e.currentTarget.style.display='none'}}/>}<h3 className="font-semibold text-[#081629]">{brand.name}</h3></div><p className="mt-1 text-xs text-[#2563EB]">{brand.sector}</p><p className="mt-2 text-sm text-slate-600">{brand.scope}</p></article>)}</div>
-          </CompactDisclosure>
           <Link to="/credentials" className="flex min-h-14 items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 font-semibold text-[#081629] hover:border-[#2563EB]">Education and certifications <ArrowRight className="h-5 w-5 text-[#2563EB]" aria-hidden="true"/></Link>
         </section>
       </div>

@@ -13,12 +13,13 @@ export function AIStudioPage() {
   const home = siteConfig.sections!.home;
   const relevantServices = services.filter(service => !['business-consulting', 'education-recruitment-marketing'].includes(service.id));
   const servicePage = siteConfig.sections!.servicesPage;
-  usePageMeta({ title: studio.productName, description: studio.description });
+  usePageMeta({ title: siteConfig.sections!.seo.homeTitle, description: siteConfig.sections!.seo.homeDescription });
   return (
     <div className="bg-white">
       <section className="studio-premium-surface text-white">
         <div className="mx-auto grid max-w-[1050px] items-center gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div>
+            <p className="mb-2 text-sm font-semibold text-[#93C5FD]">{studio.productName}</p>
             <h1 className="max-w-[18ch] font-display text-[clamp(2rem,6.5vw,3.8rem)] font-bold leading-[1.08] tracking-[-0.04em] text-white">{studio.heroHeadline}</h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">{studio.heroIntro}</p>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">

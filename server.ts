@@ -298,6 +298,13 @@ async function startServer() {
     (process.env.NODE_ENV !== 'development' && Boolean(process.env.K_SERVICE));
 
   if (isProduction && hasDistBuild) {
+    for (const route of ['/about', '/qs-minds']) {
+      app.get(route, (_req, res, next) => {
+        const file = path.join(DIST_DIR, route.slice(1), 'index.html');
+        if (fs.existsSync(file)) res.sendFile(file);
+        else next();
+      });
+    }
     app.use(express.static(DIST_DIR));
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -333,3 +340,4 @@ startServer().catch((err) => {
   console.error('Server startup failed:', err);
   process.exit(1);
 });
+
