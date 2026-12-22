@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useLocation } from 'react-router-dom';
 import {
   ArrowUpRight,
   Calendar,
@@ -17,6 +17,7 @@ import { gmailApi, WorkspaceAuthError } from '../lib/workspaceApi';
 import { sanitizeSafeUrl } from '../lib/mediaUtils';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { ConfirmActionModal } from '../components/ConfirmActionModal';
+import { BUSINESS_ASSESSMENT_SERVICE } from '../lib/businessAssessment';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export function ContactPage() {
@@ -24,6 +25,8 @@ export function ContactPage() {
     content: { services, siteConfig },
   } = useSiteContent();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
+  const assessmentBrief = typeof location.state?.assessmentBrief === 'string' ? location.state.assessmentBrief.slice(0, 10000) : '';
   const initialService = searchParams.get('service') || services[0]?.title || '';
   const { isOwner, needsAuth, token, signIn, isSigningIn, invalidateToken } =
     useWorkspaceAuth();
@@ -33,7 +36,7 @@ export function ContactPage() {
   const [email, setEmail] = useState('');
   const [requiredService, setRequiredService] = useState(initialService);
   const [budget, setBudget] = useState('');
-  const [description, setDescription] = useState('');
+  const [description, setDescription] = useState(assessmentBrief);
   const [validationError, setValidationError] = useState('');
   const [copiedSummary, setCopiedSummary] = useState(false);
   const [pendingGmailSend, setPendingGmailSend] = useState(false);
@@ -253,6 +256,7 @@ export function ContactPage() {
                             {service.title}
                           </option>
                         ))}
+                        <option value={BUSINESS_ASSESSMENT_SERVICE}>{BUSINESS_ASSESSMENT_SERVICE}</option>
                         {siteConfig.sections!.aiStudio.tools.map(tool => <option key={tool.id} value={'AI Studio — ' + tool.title}>{'AI Studio — ' + tool.title}</option>)}
                         <option value="QS Minds Corporate Collaboration">
                           QS Minds Corporate Collaboration
@@ -486,3 +490,4 @@ export function ContactPage() {
     </div>
   );
 }
+

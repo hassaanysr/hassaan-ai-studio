@@ -28,7 +28,10 @@ export function PageSectionsEditor({
         <h2 className="font-display text-lg font-bold text-[#0B1930]">Public AI Studio</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {([
-            ['navLabel', 'Navigation label'], ['heading', 'Hero and page heading'],
+            ['navLabel', 'Navigation label'], ['productName', 'Product brand name'],
+            ['heroHeadline', 'Landing headline'], ['heroIntro', 'Landing introduction'],
+            ['assessmentHeading', 'Assessment heading'], ['assessmentDescription', 'Assessment description'],
+            ['assessmentCta', 'Assessment button'], ['heading', 'AI Studio page heading'],
             ['description', 'Page description'], ['exploreLabel', 'Explore button'],
             ['previewHeading', 'Tools section heading'], ['statusLabel', 'Development status'],
             ['interestLabel', 'Interest button'], ['proposalLabel', 'Proposal button'],
@@ -869,3 +872,4 @@ export function PageSectionsEditor({
     </div>
   );
 }
+

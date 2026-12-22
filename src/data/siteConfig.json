@@ -43,6 +43,12 @@
   "sections": {
     "aiStudio": {
       "navLabel": "AI Studio",
+      "productName": "Industrial AI Studio",
+      "heroHeadline": "Built for Industry. Powered by Intelligence.",
+      "heroIntro": "Make technical expertise easier to market. Discover growth opportunities, improve industrial sales content and turn business enquiries into structured projects.",
+      "assessmentHeading": "Industrial Business Assessment",
+      "assessmentDescription": "Answer five questions to identify gaps in your marketing, sales and digital operations. Get practical recommendations and a ready-to-discuss project brief.",
+      "assessmentCta": "Analyze My Business",
       "heading": "AI Studio for Industrial Marketing",
       "description": "AI-assisted tools for industrial content, product documentation and B2B business development.",
       "exploreLabel": "Explore AI Studio",
@@ -196,3 +202,4 @@
     }
   }
 }
+

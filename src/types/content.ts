@@ -25,6 +25,12 @@ export interface AIStudioTool {
 export interface SiteSectionsContent {
   aiStudio: {
     navLabel: string;
+    productName: string;
+    heroHeadline: string;
+    heroIntro: string;
+    assessmentHeading: string;
+    assessmentDescription: string;
+    assessmentCta: string;
     heading: string;
     description: string;
     exploreLabel: string;
@@ -382,3 +388,4 @@ export interface PartnersData {
   marketedBrands?: MarketedBrandItem[];
   businessPartnerNetwork: BusinessPartnerItem[];
 }
+

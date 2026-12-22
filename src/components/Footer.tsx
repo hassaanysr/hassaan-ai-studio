@@ -8,11 +8,12 @@ const QS_MINDS_LOGO_PATH = '/assets/aistudio/Picture1_b0f49edf.png';
 
 export function Footer() {
   const {
-    content: { siteConfig, partners },
+    content: { siteConfig, partners, profile },
   } = useSiteContent();
   const { isOwner } = useWorkspaceAuth();
   const { pathname } = useLocation();
   const isQsMindsRoute = pathname === '/qs-minds';
+  const isProductRoute = pathname === '/' || pathname === '/ai-studio' || pathname.startsWith('/ai-studio/');
   const currentYear = new Date().getFullYear();
 
   const qsContact = partners.qsMinds.contact;
@@ -52,10 +53,10 @@ export function Footer() {
                   to="/"
                   className="font-display text-xl font-bold tracking-tight text-white"
                 >
-                  {siteConfig.siteName}
+                  {isProductRoute ? siteConfig.sections!.aiStudio.productName : profile.name}
                 </Link>
                 <p className="mt-2 text-sm font-medium text-slate-200">
-                  {siteConfig.primaryTagline}
+                  {isProductRoute ? 'by ' + profile.name : siteConfig.primaryTagline}
                 </p>
                 <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
                   {siteConfig.availabilityNotice}
@@ -80,6 +81,7 @@ export function Footer() {
                 </li>
               ))}
               {!isQsMindsRoute && !siteConfig.navigation.some(item => item.path === '/ai-studio') && <li><Link to="/ai-studio" className="text-slate-300 hover:text-white">{siteConfig.sections!.aiStudio.navLabel}</Link></li>}
+              {!isQsMindsRoute && <li><Link to="/ai-studio/assessment" className="text-[#60A5FA] hover:text-white">{siteConfig.sections!.aiStudio.assessmentCta}</Link></li>}
               <li>
                 <Link
                   to="/qs-minds"
@@ -254,3 +256,4 @@ export function Footer() {
     </footer>
   );
 }
+

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronRight, Menu, MessageSquare, User, X } from 'lucide-react';
+import { ChevronRight, Cpu, Menu, MessageSquare, User, X } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { ConnectChatDrawer } from './ConnectChatDrawer';
 
@@ -17,6 +17,7 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const isQsMindsRoute = location.pathname === '/qs-minds';
+  const isProductRoute = location.pathname === '/' || location.pathname === '/ai-studio' || location.pathname.startsWith('/ai-studio/');
 
   useEffect(() => {
     setMobileOpen(false);
@@ -84,6 +85,8 @@ export function Navbar() {
                   className="h-5 w-auto object-contain"
                 />
               </span>
+            ) : isProductRoute ? (
+              <span className="flex min-w-0 items-center gap-2"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#081629] text-[#38BDF8]"><Cpu className="h-5 w-5" aria-hidden="true" /></span><span className="min-w-0"><span className="block font-display text-xs font-bold leading-tight text-[#081629] sm:text-sm">{siteConfig.sections!.aiStudio.productName}</span><span className="hidden text-[10px] text-slate-500 sm:block">by {profile.name}</span></span></span>
             ) : (
               <>
                 <span
@@ -107,7 +110,8 @@ export function Navbar() {
                   )}
                 </span>
                 <span className="block max-w-[155px] font-display text-xs font-bold leading-tight tracking-tight text-[#0B1930] sm:max-w-[230px] sm:text-sm lg:max-w-[195px] xl:max-w-[245px]">
-                  {siteConfig.siteName}
+                  {profile.name}
+                  <span className="block text-[10px] font-medium text-slate-500">Portfolio</span>
                 </span>
               </>
             )}
@@ -153,17 +157,17 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => {
-                  if (isQsMindsRoute) navigate('/');
+                  if (location.pathname !== '/') navigate('/');
                 }}
                 aria-pressed={!isQsMindsRoute}
-                title="Hassaan Yasir Portfolio"
+                title="Industrial AI Studio"
                 className={`inline-flex h-8 sm:h-7 items-center justify-center rounded-sm px-2 sm:px-2.5 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                   !isQsMindsRoute
                     ? 'bg-[#0B1930] text-white shadow-xs'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                <span className="hidden sm:inline xl:hidden 2xl:inline">Hassaan Yasir</span>
+                <span className="hidden sm:inline xl:hidden 2xl:inline">AI Studio</span>
                 <span className="sm:hidden xl:inline 2xl:hidden">Studio</span>
               </button>
               <button
@@ -305,3 +309,4 @@ export function Navbar() {
     </>
   );
 }
+

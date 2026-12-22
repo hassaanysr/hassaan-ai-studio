@@ -62,33 +62,44 @@ export function HomePage() {
 
   return (
     <div>
-      <section className="studio-cad-surface relative overflow-hidden border-b border-slate-200 bg-[#F8FAFC]">
+      <section className="studio-premium-surface relative overflow-hidden border-b border-[#203655]">
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:px-8 lg:py-18">
           <div className="min-w-0">
-            <p className="mb-4 text-sm font-semibold text-[#2563EB]">{profile.heroAvailabilityLabel}</p>
-            <h1 className="max-w-[18ch] font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.06] tracking-[-0.04em] text-[#0B1930]">{studio.heading}</h1>
-            <p className="mt-4 max-w-xl text-base font-semibold leading-relaxed text-[#0B1930] sm:text-lg">{profile.primaryTagline}</p>
-            <p className="mt-2 max-w-xl text-base leading-relaxed text-slate-600">{profile.heroDescription}</p>
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-[#93C5FD]"><Cpu className="h-4 w-4" aria-hidden="true" />{studio.productName} <span className="text-slate-400">by {profile.name}</span></p>
+            <h1 className="max-w-[19ch] font-display text-[clamp(2.5rem,5vw,4.4rem)] font-bold leading-[1.04] tracking-[-0.045em] text-white">{studio.heroHeadline}</h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{studio.heroIntro}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to="/ai-studio" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#1D4ED8]">{studio.exploreLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#0B1930] bg-white px-6 py-3 text-sm font-semibold text-[#0B1930] hover:bg-slate-100">{profile.heroPrimaryCtaLabel || studio.proposalLabel}</Link>
+              <Link to="/ai-studio/assessment" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#2563EB] px-6 py-3 font-semibold text-white shadow-lg hover:bg-[#1D4ED8]">{studio.assessmentCta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/ai-studio" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-[#526580] bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10">{studio.exploreLabel}</Link>
             </div>
-            {specialties.length > 0 && <div className="mt-6 flex flex-wrap gap-2">{specialties.map((item, idx) => <span key={idx} className="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">{item}</span>)}</div>}
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-5">
+            <p className="mt-3 text-xs text-[#93C5FD]">Free self-assessment · Instant recommendations · No sign-in</p>
+            {specialties.length > 0 && <div className="mt-6 flex flex-wrap gap-2">{specialties.map((item, idx) => <span key={idx} className="rounded-md border border-slate-700 bg-[#0B1930] px-3 py-1.5 text-xs font-medium text-slate-300">{item}</span>)}</div>}
+            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#324761] pt-5">
               <Link to="/about" className="flex min-w-0 items-center gap-3">
-                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#2563EB] bg-[#0B1930]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#38BDF8] bg-[#0B1930]">
                   {hasPortrait ? <img src={resolvedPortrait} alt={profile.portraitAlt} onError={() => setPortraitFailed(true)} referrerPolicy="no-referrer" className="h-full w-full object-cover object-top" /> : <User className="h-6 w-6 text-[#60A5FA]" aria-hidden="true" />}
                 </span>
-                <span className="min-w-0"><span className="block font-bold text-[#0B1930]">{profile.name}</span><span className="block text-xs leading-relaxed text-slate-600">{profile.title} · {profile.leadershipRole}</span></span>
+                <span className="min-w-0"><span className="block font-semibold text-white">{profile.name}</span><span className="block text-xs leading-relaxed text-slate-300">{profile.title}</span></span>
               </Link>
-              <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#2563EB]">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#93C5FD]">
                 <button type="button" onClick={openChatDrawer} className="inline-flex min-h-11 items-center gap-1.5 hover:underline"><MessageSquare className="h-4 w-4" aria-hidden="true" />{profile.heroChatCtaLabel || 'Chat & Discuss'}</button>
                 {hasRealCv && <a href={safeCvUrl} download className="inline-flex min-h-11 items-center gap-1.5 hover:underline"><Download className="h-4 w-4" aria-hidden="true" />{profile.cvLabel}</a>}
               </div>
             </div>
-            <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500"><MapPin className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />{profile.location} · GCC &amp; Global Remote</p>
+            <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400"><MapPin className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />{profile.location} · GCC &amp; Global Remote</p>
           </div>
           <div className="min-w-0 overflow-hidden rounded-xl shadow-[0_18px_50px_-20px_rgba(11,25,48,0.55)]"><HeroPortfolioSlideshow /></div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-5 px-4 py-7 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-bold tracking-tight text-[#081629] sm:text-2xl">{profile.primaryTagline}</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{profile.heroDescription}</p>
+            {profile.heroAvailabilityLabel && <p className="mt-2 text-xs font-semibold text-[#2563EB]">{profile.heroAvailabilityLabel}</p>}
+          </div>
+          <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-[#081629] hover:border-[#2563EB]">{profile.heroPrimaryCtaLabel || studio.proposalLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </section>
 
@@ -117,6 +128,8 @@ export function HomePage() {
           </RevealOnScroll>
         </div>
       </section>
+
+      <AIStudioTools />
 
       {/* Expertise & Freelance Industrial Engagement Tracks */}
       <section
@@ -205,8 +218,6 @@ export function HomePage() {
           </RevealOnScroll>
         </div>
       </section>
-
-      <AIStudioTools />
 
       {/* Auto-Moving Corporate Brands Marketed */}
       <section
@@ -353,3 +364,4 @@ export function HomePage() {
     </div>
   );
 }
+

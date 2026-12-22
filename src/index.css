@@ -570,3 +570,17 @@ html[data-brand-mode="qsminds"] .studio-cad-surface {
     linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
 }
+
+
+
+/* Industrial AI Studio: distinct product surfaces, without changing QS Minds. */
+.studio-premium-surface {
+  background-color: #081629;
+  background-image: radial-gradient(ellipse at 80% 15%, rgba(37,99,235,.25), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(56,189,248,.09), transparent 55%),
+    linear-gradient(135deg, #081629 30%, #101f38 100%);
+}
+.studio-product-grid {
+  background-image: linear-gradient(rgba(147,197,253,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(147,197,253,.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}

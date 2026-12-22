@@ -7,6 +7,7 @@ const icons = { content: FileText, catalogue: BookOpen, audit: ChartNoAxesCombin
 export function AIStudioTools({ full = false }: { full?: boolean }) {
   const { content: { siteConfig } } = useSiteContent();
   const studio = siteConfig.sections!.aiStudio;
+  const orderedTools = [...studio.tools].sort((a, b) => Number(b.id === 'audit') - Number(a.id === 'audit'));
   return (
     <section aria-labelledby="studio-tools-heading" className="border-b border-slate-200 bg-[#F1F5F9] py-12 lg:py-18">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
@@ -18,18 +19,19 @@ export function AIStudioTools({ full = false }: { full?: boolean }) {
           {!full && <Link to="/ai-studio" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#2563EB] hover:underline">{studio.exploreLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
         </div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {studio.tools.map(tool => {
+          {orderedTools.map(tool => {
+            const live = tool.id === "audit";
             const Icon = icons[tool.id as keyof typeof icons] || Cpu;
             return (
-              <article key={tool.id} className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-[#2563EB]">
+              <article key={tool.id} className={'flex min-w-0 flex-col rounded-xl border p-5 shadow-sm transition-colors hover:border-[#2563EB] '+(live?'border-[#2563EB] bg-white':'border-slate-200 bg-white')}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="grid h-12 w-12 place-items-center rounded-lg bg-[#E8F0FF] text-[#2563EB]"><Icon className="h-6 w-6" aria-hidden="true" /></span>
-                  <span className="text-xs font-semibold text-slate-500">{studio.statusLabel}</span>
+                  <span className="text-xs font-semibold text-slate-500">{live ? 'Available · Free' : studio.statusLabel}</span>
                 </div>
                 <h3 className="mt-5 text-lg font-bold leading-snug text-[#0B1930]">{tool.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{tool.description}</p>
-                <Link to={'/contact?service=' + encodeURIComponent('AI Studio — ' + tool.title)} className="mt-5 inline-flex min-h-11 items-center justify-between gap-2 border-t border-slate-200 pt-3 text-sm font-semibold text-[#2563EB] hover:underline">
-                  {studio.interestLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Link to={live ? '/ai-studio/assessment' : '/contact?service=' + encodeURIComponent('AI Studio — ' + tool.title)} className="mt-5 inline-flex min-h-11 items-center justify-between gap-2 border-t border-slate-200 pt-3 text-sm font-semibold text-[#2563EB] hover:underline">
+                  {live ? studio.assessmentCta : studio.interestLabel}<ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </Link>
               </article>
             );
@@ -39,3 +41,4 @@ export function AIStudioTools({ full = false }: { full?: boolean }) {
     </section>
   );
 }
+
