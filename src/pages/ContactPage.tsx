@@ -253,6 +253,7 @@ export function ContactPage() {
                             {service.title}
                           </option>
                         ))}
+                        {siteConfig.sections!.aiStudio.tools.map(tool => <option key={tool.id} value={'AI Studio — ' + tool.title}>{'AI Studio — ' + tool.title}</option>)}
                         <option value="QS Minds Corporate Collaboration">
                           QS Minds Corporate Collaboration
                         </option>

@@ -10,6 +10,7 @@ import { WorkspaceAuthProvider } from './context/WorkspaceAuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Executive3DLoader } from './components/Executive3DLoader';
 import { Layout } from './components/Layout';
+import { AIStudioPage } from './pages/AIStudioPage';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -69,6 +70,7 @@ function AppRoutes() {
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/ai-studio" element={<AIStudioPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/projects" element={<ProjectsPage />} />

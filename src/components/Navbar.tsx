@@ -57,6 +57,10 @@ export function Navbar() {
     '';
   const hasAvatar = Boolean(resolvedAvatar) && !avatarFailed;
   const showScrolledDock = !isQsMindsRoute && isScrolled;
+  const studioNav = { path: '/ai-studio', label: siteConfig.sections!.aiStudio.navLabel };
+  const navigation = isQsMindsRoute || siteConfig.navigation.some(item => item.path === studioNav.path)
+    ? siteConfig.navigation
+    : [...siteConfig.navigation.slice(0, 1), studioNav, ...siteConfig.navigation.slice(1)];
 
   return (
     <>
@@ -67,7 +71,7 @@ export function Navbar() {
             : 'border-slate-200/90 bg-white/95'
         }`}
       >
-        <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8">
           <Link
             to={isQsMindsRoute ? '/qs-minds' : '/'}
             className="flex min-w-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
@@ -111,9 +115,9 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-3.5 xl:gap-5"
+            className="hidden xl:flex items-center gap-3 xl:gap-3.5"
           >
-            {siteConfig.navigation.map((item) => (
+            {navigation.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
@@ -159,8 +163,8 @@ export function Navbar() {
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                <span className="hidden sm:inline">Hassaan Yasir</span>
-                <span className="sm:hidden">Studio</span>
+                <span className="hidden sm:inline xl:hidden 2xl:inline">Hassaan Yasir</span>
+                <span className="sm:hidden xl:inline 2xl:hidden">Studio</span>
               </button>
               <button
                 type="button"
@@ -208,7 +212,7 @@ export function Navbar() {
                   : siteConfig.primaryCta.path
               }
               className={`industrial-btn-3d hidden items-center justify-center rounded-sm bg-[#2563EB] px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1930] ${
-                showScrolledDock ? 'xl:inline-flex' : 'md:inline-flex'
+                showScrolledDock ? '2xl:inline-flex' : 'md:inline-flex xl:hidden 2xl:inline-flex'
               }`}
             >
               {isQsMindsRoute ? 'Collaborate' : siteConfig.primaryCta.label}
@@ -220,7 +224,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] lg:hidden ${
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-sm border transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] xl:hidden ${
                 isQsMindsRoute
                   ? 'border-[#263F66] text-white hover:bg-[#0E1C33]'
                   : 'border-slate-300 bg-white text-[#0B1930] hover:bg-[#F1F5F9]'
@@ -234,7 +238,7 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-navigation"
-            className={`max-h-[calc(100dvh-4rem)] overflow-y-auto border-b shadow-xl lg:hidden ${
+            className={`max-h-[calc(100dvh-4rem)] overflow-y-auto border-b shadow-xl xl:hidden ${
               isQsMindsRoute
                 ? 'border-[#1E3252] bg-[#081224]'
                 : 'border-slate-200 bg-white'
@@ -244,7 +248,7 @@ export function Navbar() {
               aria-label="Mobile navigation"
               className="mx-auto flex max-w-[1200px] flex-col px-4 py-4 sm:px-6"
             >
-              {siteConfig.navigation.map((item) => (
+              {navigation.map((item) => (
                 <NavLink
                   key={item.path}
                   to={item.path}

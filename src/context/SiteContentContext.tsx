@@ -45,6 +45,13 @@ function mergeSections(
   defaults: SiteSectionsContent
 ): SiteSectionsContent {
   return {
+    aiStudio: {
+      ...defaults.aiStudio,
+      ...(incoming?.aiStudio || {}),
+      tools: Array.isArray(incoming?.aiStudio?.tools)
+        ? incoming.aiStudio.tools
+        : defaults.aiStudio.tools,
+    },
     home: {
       ...defaults.home,
       ...(incoming?.home || {}),

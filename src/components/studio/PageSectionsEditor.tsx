@@ -24,6 +24,32 @@ export function PageSectionsEditor({
 
   return (
     <div className="space-y-8">
+      <div className="space-y-5 border border-slate-200 bg-white p-6">
+        <h2 className="font-display text-lg font-bold text-[#0B1930]">Public AI Studio</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {([
+            ['navLabel', 'Navigation label'], ['heading', 'Hero and page heading'],
+            ['description', 'Page description'], ['exploreLabel', 'Explore button'],
+            ['previewHeading', 'Tools section heading'], ['statusLabel', 'Development status'],
+            ['interestLabel', 'Interest button'], ['proposalLabel', 'Proposal button'],
+          ] as const).map(([key, label]) => (
+            <label key={key} className="block text-xs font-semibold text-[#0B1930]">
+              {label}
+              <input type="text" value={sections.aiStudio[key]} onChange={e => updateSections({ aiStudio: { ...sections.aiStudio, [key]: e.target.value } })} className="mt-1 block h-9 w-full rounded-sm border border-slate-300 px-2.5 text-xs" />
+            </label>
+          ))}
+        </div>
+        {sections.aiStudio.tools.map((tool, idx) => (
+          <div key={tool.id} className="grid gap-3 border-t border-slate-200 pt-4 sm:grid-cols-2">
+            <label className="block text-xs font-semibold text-[#0B1930]">Tool title
+              <input value={tool.title} onChange={e => updateSections({ aiStudio: { ...sections.aiStudio, tools: sections.aiStudio.tools.map((item, i) => i === idx ? { ...item, title: e.target.value } : item) } })} className="mt-1 block h-9 w-full rounded-sm border border-slate-300 px-2.5" />
+            </label>
+            <label className="block text-xs font-semibold text-[#0B1930]">Tool description
+              <textarea value={tool.description} onChange={e => updateSections({ aiStudio: { ...sections.aiStudio, tools: sections.aiStudio.tools.map((item, i) => i === idx ? { ...item, description: e.target.value } : item) } })} rows={3} className="mt-1 block w-full rounded-sm border border-slate-300 p-2.5" />
+            </label>
+          </div>
+        ))}
+      </div>
       {/* Homepage Freelance Sprints & Section Headings */}
       <div className="border border-slate-200 bg-white p-6 space-y-6">
         <div>

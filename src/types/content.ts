@@ -16,7 +16,24 @@ export interface ProcessStepItem {
   description: string;
 }
 
+export interface AIStudioTool {
+  id: string;
+  title: string;
+  description: string;
+}
+
 export interface SiteSectionsContent {
+  aiStudio: {
+    navLabel: string;
+    heading: string;
+    description: string;
+    exploreLabel: string;
+    previewHeading: string;
+    statusLabel: string;
+    interestLabel: string;
+    proposalLabel: string;
+    tools: AIStudioTool[];
+  };
   home: {
     servicesEyebrow: string;
     servicesHeading: string;

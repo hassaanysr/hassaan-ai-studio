@@ -41,6 +41,38 @@
     "showOrbitalRings": true
   },
   "sections": {
+    "aiStudio": {
+      "navLabel": "AI Studio",
+      "heading": "AI Studio for Industrial Marketing",
+      "description": "AI-assisted tools for industrial content, product documentation and B2B business development.",
+      "exploreLabel": "Explore AI Studio",
+      "previewHeading": "Marketing tools for industrial businesses",
+      "statusLabel": "In development",
+      "interestLabel": "Register interest",
+      "proposalLabel": "Request a Proposal",
+      "tools": [
+        {
+          "id": "content",
+          "title": "Industrial Content Studio",
+          "description": "Plan LinkedIn posts, email campaigns and technical product content for industrial buyers."
+        },
+        {
+          "id": "catalogue",
+          "title": "Product Catalogue Builder",
+          "description": "Turn machinery specifications into structured, buyer-ready catalogue content."
+        },
+        {
+          "id": "audit",
+          "title": "Marketing Audit",
+          "description": "Identify gaps in positioning, digital channels and lead generation."
+        },
+        {
+          "id": "sales",
+          "title": "B2B Sales Assistant",
+          "description": "Prepare outreach messages, follow-ups and sales briefs for industrial customers."
+        }
+      ]
+    },
     "home": {
       "servicesEyebrow": "Client Capabilities & Freelance Sprints",
       "servicesHeading": "Industrial Marketing Expertise Built for Buyers",

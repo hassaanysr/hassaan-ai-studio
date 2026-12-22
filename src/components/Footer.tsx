@@ -79,6 +79,7 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              {!isQsMindsRoute && !siteConfig.navigation.some(item => item.path === '/ai-studio') && <li><Link to="/ai-studio" className="text-slate-300 hover:text-white">{siteConfig.sections!.aiStudio.navLabel}</Link></li>}
               <li>
                 <Link
                   to="/qs-minds"
