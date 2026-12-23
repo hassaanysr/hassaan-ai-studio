@@ -16,12 +16,30 @@
     "whatsappDisplay": "+92 300 0000000"
   },
   "navigation": [
-    { "label": "Home", "path": "/" },
-    { "label": "About", "path": "/about" },
-    { "label": "Services", "path": "/services" },
-    { "label": "Projects", "path": "/projects" },
-    { "label": "Credentials", "path": "/credentials" },
-    { "label": "Contact", "path": "/contact" }
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Services",
+      "path": "/services"
+    },
+    {
+      "label": "Projects",
+      "path": "/projects"
+    },
+    {
+      "label": "Credentials",
+      "path": "/credentials"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact"
+    }
   ],
   "primaryCta": {
     "label": "Discuss a Project",
@@ -44,8 +62,8 @@
     "aiStudio": {
       "navLabel": "AI Studio",
       "productName": "Industrial AI Studio",
-      "heroHeadline": "Built for Industry. Powered by Intelligence.",
-      "heroIntro": "Make technical expertise easier to market. Discover growth opportunities, improve industrial sales content and turn business enquiries into structured projects.",
+      "heroHeadline": "Industrial marketing, powered by AI.",
+      "heroIntro": "Helping machinery suppliers, manufacturers and industrial SMEs improve technical marketing, B2B visibility and sales workflows using practical AI-assisted solutions.",
       "assessmentHeading": "Industrial Business Assessment",
       "assessmentDescription": "Answer five questions to identify gaps in your marketing, sales and digital operations. Get practical recommendations and a ready-to-discuss project brief.",
       "assessmentCta": "Analyze My Business",
@@ -184,22 +202,21 @@
       ]
     },
     "seo": {
-      "homeTitle": "Industrial AI Studio | B2B Marketing & AI Business Solutions",
-      "homeDescription": "AI-assisted industrial marketing, technical product catalogues, B2B business assessments and digital growth solutions for manufacturers in Pakistan and abroad.",
+      "homeTitle": "Industrial AI Studio | B2B Industrial Marketing in Pakistan",
+      "homeDescription": "AI-assisted B2B marketing for machinery suppliers, manufacturers and industrial SMEs. Explore technical catalogues, exhibition campaigns and a free business assessment.",
       "homeKeywords": "Industrial Marketing Consultant, AI Studio for Industrial Marketing, B2B Machinery Marketing, Freelance Industrial Marketing, Hassaan Yasir",
-      "aboutTitle": "Hassaan Yasir | Industrial Marketing Consultant & Portfolio",
-      "aboutDescription": "Discover Hassaan Yasir’s industrial marketing portfolio, experience with Chinese machinery manufacturers and Gulf recruitment campaigns, projects and professional credentials.",
+      "aboutTitle": "Hassaan Yasir | Industrial Marketer & Freelance Consultant",
+      "aboutDescription": "Explore Hassaan Yasir’s B2B industrial marketing portfolio, machinery brands, exhibitions, professional experience, certifications and freelance availability in Pakistan.",
       "servicesTitle": "Industrial Marketing & Consulting Services | Hassaan Yasir",
       "servicesDescription": "B2B industrial marketing, corporate branding, exhibition campaigns, digital lead generation, and consulting for machinery and institutional clients.",
       "projectsTitle": "Industrial Marketing Case Studies & Projects | Hassaan Yasir",
       "projectsDescription": "Explore industrial machinery campaigns, national exhibitions, technical product catalogues, and corporate branding projects by Hassaan Yasir.",
       "credentialsTitle": "Credentials & Certifications | Hassaan Yasir",
       "credentialsDescription": "ITU Lahore BS Management & Technology, Google/Meta/Microsoft certifications, industrial exhibitions, and QS Minds leadership by Hassaan Yasir.",
-      "qsMindsTitle": "QS Minds | Business Consulting & Execution Partners in Pakistan",
-      "qsMindsDescription": "Connect with QS Minds for business consultation and execution across education, industrial marketing, HSE, IT, software, networking and operational excellence.",
+      "qsMindsTitle": "QS Minds | Business Consultants & Execution Partners in Pakistan",
+      "qsMindsDescription": "Connect with QS Minds consultants in industrial marketing, education, HSE careers, IT, networking and software. Explore our team, partners and business consultation services.",
       "contactTitle": "Contact & Project Brief | Hassaan Yasir",
       "contactDescription": "Start a freelance industrial marketing project brief, exhibition campaign, or QS Minds corporate consultation with Hassaan Yasir."
     }
   }
 }
-

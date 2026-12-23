@@ -1,23 +1,97 @@
 {
   "/": {
     "label": "Industrial AI Studio",
-    "title": "Industrial AI Studio | B2B Marketing & AI Business Solutions",
-    "description": "AI-assisted industrial marketing, technical product catalogues, B2B business assessments and digital growth solutions for manufacturers in Pakistan and abroad.",
+    "title": "Industrial AI Studio | B2B Industrial Marketing in Pakistan",
+    "description": "AI-assisted B2B marketing for machinery suppliers, manufacturers and industrial SMEs. Explore technical catalogues, exhibition campaigns and a free business assessment.",
     "keywords": "Industrial AI Studio, industrial marketing Pakistan, B2B marketing, AI business solutions, technical product catalogues, industrial lead generation",
-    "schemaType": "Service"
+    "schemaType": "Service",
+    "sections": [
+      {
+        "title": "Industrial business marketing services",
+        "description": "Technical product catalogues, trade exhibition campaigns, corporate branding, B2B digital marketing and buyer enquiries for manufacturers and machinery suppliers."
+      },
+      {
+        "title": "AI tools for industrial businesses",
+        "description": "Start with a free business assessment. Catalogue, content and sales tools are in development.",
+        "links": [
+          {
+            "href": "/ai-studio/assessment",
+            "label": "Free industrial business assessment"
+          },
+          {
+            "href": "/services",
+            "label": "Industrial marketing services"
+          }
+        ]
+      },
+      {
+        "title": "Industry experience",
+        "description": "Explore industrial OEM marketing, machinery positioning and exhibition work.",
+        "links": [
+          {
+            "href": "/projects",
+            "label": "Industrial marketing projects"
+          }
+        ]
+      }
+    ]
   },
   "/about": {
     "label": "Hassaan Yasir",
-    "title": "Hassaan Yasir | Industrial Marketing Consultant & Portfolio",
-    "description": "Discover Hassaan Yasir’s industrial marketing portfolio, experience with Chinese machinery manufacturers and Gulf recruitment campaigns, projects and professional credentials.",
+    "title": "Hassaan Yasir | Industrial Marketer & Freelance Consultant",
+    "description": "Explore Hassaan Yasir’s B2B industrial marketing portfolio, machinery brands, exhibitions, professional experience, certifications and freelance availability in Pakistan.",
     "keywords": "Hassaan Yasir, industrial marketing consultant, Lahore Pakistan, B2B machinery marketing, industrial marketing portfolio",
-    "schemaType": "Person"
+    "schemaType": "Person",
+    "sections": [
+      {
+        "title": "Industrial marketing experience",
+        "description": "B2B machinery positioning, technical product catalogues, trade exhibition communication and Gulf recruitment marketing."
+      },
+      {
+        "title": "Portfolio and ongoing projects",
+        "description": "Explore selected industrial campaigns, digital ventures and QS Minds.",
+        "links": [
+          {
+            "href": "/projects",
+            "label": "Hassaan Yasir portfolio"
+          }
+        ]
+      },
+      {
+        "title": "Education, certifications and freelance availability",
+        "description": "Management and Technology graduate from ITU Lahore. Open to industrial marketing and remote freelance opportunities.",
+        "links": [
+          {
+            "href": "/credentials",
+            "label": "Education and certifications"
+          },
+          {
+            "href": "/contact?from=personal",
+            "label": "Freelance project enquiry"
+          }
+        ]
+      }
+    ]
   },
   "/qs-minds": {
     "label": "QS Minds",
-    "title": "QS Minds | Business Consulting & Execution Partners in Pakistan",
-    "description": "Connect with QS Minds for business consultation and execution across education, industrial marketing, HSE, IT, software, networking and operational excellence.",
+    "title": "QS Minds | Business Consultants & Execution Partners in Pakistan",
+    "description": "Connect with QS Minds consultants in industrial marketing, education, HSE careers, IT, networking and software. Explore our team, partners and business consultation services.",
     "keywords": "QS Minds, business consulting Pakistan, Lahore business consultants, industrial business services, professional services, execution partners",
-    "schemaType": "Organization"
+    "schemaType": "Organization",
+    "sections": [
+      {
+        "title": "Our leadership",
+        "description": "Hassaan Yasir, Yasir Aziz Qureshi, Ammad Ahmed, Nasir Aziz Qureshi and Affan Yasir bring together expertise in marketing, education, HSE careers, IT and software."
+      },
+      {
+        "title": "Consultation and execution services",
+        "description": "Business advisory, industrial marketing, education and institutional development, HSE career consulting, IT networking and software services."
+      },
+      {
+        "title": "Our business partners",
+        "description": "Cert2Career, Campus Solutions, NJ Tech Laptops and Impact Engine Solutions support independent specialist business services."
+      }
+    ]
   }
 }

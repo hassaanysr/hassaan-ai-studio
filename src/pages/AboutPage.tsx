@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Award, BriefcaseBusiness, ChevronDown, Download, FolderKanban, Globe2, GraduationCap, Heart, MapPin, MessageCircle, Network, Sparkles, UserRound, Wrench } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, BriefcaseBusiness, Download, FolderKanban, Globe2, GraduationCap, Heart, MapPin, MessageCircle, Network, Sparkles, UserRound, Wrench } from 'lucide-react';
 import { useSiteContent } from '../context/SiteContentContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { resolveAssetUrl, sanitizeSafeUrl } from '../lib/mediaUtils';
@@ -8,6 +8,7 @@ import { CompactDisclosure } from '../components/CompactDisclosure';
 import { LogoProofCarousel } from '../components/LogoProofCarousel';
 import { HeroPortfolioSlideshow } from '../components/HeroPortfolioSlideshow';
 import { LightboxModal } from '../components/LightboxModal';
+import { PageShell, PageSection as Section, pagePanel as panel, jumpToSection as jump } from '../components/PageShell';
 
 const sections = [
   { id: 'introduction', label: 'Introduction', Icon: UserRound },
@@ -21,75 +22,18 @@ const sections = [
   { id: 'beyond-work', label: 'Beyond work & social', Icon: Heart },
   { id: 'freelance', label: 'Work with me', Icon: MessageCircle },
 ] as const;
-type SectionId = typeof sections[number]['id'];
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]';
 const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#081629] hover:border-blue-500 focus-visible:outline-2 focus-visible:outline-[#2563EB]';
-const panel = 'min-w-0 break-words scroll-mt-36 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:scroll-mt-24';
-function Section({ id, title, children }: { id: SectionId; title: string; children: ReactNode }) {
-  return <section id={id} tabIndex={-1} aria-labelledby={id+'-title'} className={panel}>
-    <h2 id={id+'-title'} className="mb-4 font-display text-xl font-bold tracking-tight text-[#081629] sm:text-2xl">{title}</h2>{children}
-  </section>;
-}
 function external(raw: string | undefined) {
   const url = sanitizeSafeUrl(raw);
   return /^https?:\/\//i.test(url) && !/placeholder|example\.com/i.test(url) ? url : '';
 }
-function jump(id: SectionId) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  window.history.replaceState(window.history.state, '', '#'+id);
-  target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-}
-function SectionNavigation() {
-  const [active, setActive] = useState<SectionId>('introduction');
-  useEffect(() => {
-    let scheduled = 0;
-    const update = () => {
-      cancelAnimationFrame(scheduled);
-      scheduled = requestAnimationFrame(() => {
-        const offset = window.innerWidth < 1024 ? 156 : 110;
-        let current: SectionId = 'introduction';
-        for (const {id} of sections) {
-          if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= offset) current = id;
-        }
-        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'freelance';
-        setActive(current);
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, {passive:true});
-    window.addEventListener('resize', update);
-    const hash = window.location.hash.slice(1);
-    const initial = sections.find(item => item.id === hash);
-    const timer = initial ? window.setTimeout(()=>document.getElementById(initial.id)?.scrollIntoView({block:'start'}), 100) : undefined;
-    return () => { cancelAnimationFrame(scheduled); window.clearTimeout(timer); window.removeEventListener('scroll',update); window.removeEventListener('resize',update); };
-  }, []);
-  return <>
-    <nav aria-label="Portfolio sections" className="sticky top-16 z-30 -mx-3 flex items-center gap-2 border-b border-slate-200 bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
-      <div className="relative min-w-0 flex-1">
-        <label htmlFor="portfolio-section" className="sr-only">Jump to a portfolio section</label>
-        <select id="portfolio-section" value={active} onChange={e=>{ const id=e.target.value as SectionId; setActive(id); jump(id); }} className="min-h-11 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAFC] py-2 pl-3 pr-8 text-sm font-semibold text-[#081629] focus-visible:outline-2 focus-visible:outline-[#2563EB]">
-          {sections.map(({id,label})=><option key={id} value={id}>{label}</option>)}
-        </select>
-        <ChevronDown className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-blue-600" />
-      </div>
-      <button className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#081629] px-3 text-sm font-semibold text-white" onClick={()=>jump('freelance')}>Hire me <ArrowRight className="h-4 w-4" aria-hidden="true"/></button>
-    </nav>
-    <aside className="sticky top-20 hidden h-fit min-w-0 self-start lg:block">
-      <nav aria-label="Portfolio sections" className="rounded-2xl border border-slate-200 bg-white p-2">
-        <p className="px-3 py-2 text-xs font-semibold text-slate-500">Explore profile</p>
-        {sections.map(({id,label,Icon})=><a key={id} href={'#'+id} onClick={e=>{e.preventDefault();jump(id);}} aria-current={active===id?'location':undefined} className={'flex min-h-11 items-center gap-2.5 rounded-lg px-3 text-sm font-medium '+(active===id?'bg-[#081629] text-white':'text-slate-600 hover:bg-blue-50 hover:text-blue-700')}><Icon className={'h-4 w-4 shrink-0 '+(active===id?'text-blue-300':'text-blue-600')} aria-hidden="true"/>{label}</a>)}
-      </nav>
-    </aside>
-  </>;
-}
-
 export function AboutPage() {
   const { content: { profile, projects, partners, credentials, siteConfig, services } } = useSiteContent();
   const about = siteConfig.sections!.about;
   const seo = siteConfig.sections!.seo;
   usePageMeta({ title: seo.aboutTitle, description: seo.aboutDescription });
-  const portrait = resolveAssetUrl(profile.portraitImage || partners.qsMinds.founderImage || partners.qsMinds.visionaryMinds?.find(m=>m.id==='mind-hassaan')?.portraitImage || '');
+  const portrait = resolveAssetUrl(profile.portraitImage || partners.qsMinds.founderImage || partners.qsMinds.visionaryMinds?.find(m=>m.id==='mind-hassaan')?.portraitImage || '/assets/images/team/hassaan-yasir.webp');
   const [failedPortrait, setFailedPortrait] = useState('');
   const [previewCert, setPreviewCert] = useState<{url:string; title:string}|null>(null);
   const cv = sanitizeSafeUrl(profile.cvUrl, {allowPdfDataUrl:true});
@@ -103,10 +47,7 @@ export function AboutPage() {
     {project.thumbnail && <img src={resolveAssetUrl(project.thumbnail)} alt="" loading="lazy" className="h-16 w-20 shrink-0 rounded-lg object-cover sm:h-32 sm:w-full" onError={e=>{e.currentTarget.style.display='none'}}/>}
     <span className="min-w-0 flex-1"><span className="block text-xs font-medium text-blue-700">{project.category}</span><span className="mt-1 block text-sm font-semibold leading-snug text-[#081629]">{project.title}</span></span><ArrowUpRight className="h-4 w-4 shrink-0 text-blue-600" aria-hidden="true"/>
   </Link>;
-  return <div className="bg-[#F8FAFC]">
-    <div className="mx-auto max-w-[1200px] px-3 pb-8 sm:px-6 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-6 lg:pt-6">
-      <SectionNavigation/>
-      <div className="min-w-0 space-y-3 pt-3 sm:space-y-5 lg:pt-0">
+  return <><PageShell sections={sections} ctaLabel="Hire me" ctaTarget="freelance">
         <section id="introduction" tabIndex={-1} aria-labelledby="profile-name" className="min-w-0 scroll-mt-36 overflow-hidden rounded-2xl border border-slate-200 bg-white lg:scroll-mt-24">
           <div className="h-16 bg-[#081629] sm:h-24" style={{backgroundImage:'radial-gradient(ellipse at 85% 0%, #2563eb 0%, transparent 70%)'}}/>
           <div className="relative px-4 pb-5 sm:px-6 sm:pb-6">
@@ -168,8 +109,7 @@ export function AboutPage() {
           <p className="mt-2 text-sm leading-relaxed text-slate-300">{profile.availability}</p>
           <div className="mt-4 flex flex-wrap gap-2"><button onClick={chat} className={primary}>Discuss a project <MessageCircle className="h-4 w-4"/></button><a href={linkedin} target="_blank" rel="noopener noreferrer" className={secondary}>LinkedIn <ArrowUpRight className="h-4 w-4"/></a><Link to="/contact?from=personal" className={secondary}>Project enquiry <ArrowRight className="h-4 w-4"/></Link></div>
         </section>
-      </div>
-    </div>
+    </PageShell>
     <LightboxModal imageUrl={previewCert?.url||null} caption={previewCert?.title} onClose={()=>setPreviewCert(null)}/>
-  </div>;
+  </>;
 }

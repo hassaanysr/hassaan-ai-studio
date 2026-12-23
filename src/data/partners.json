@@ -1,19 +1,19 @@
 {
   "qsMinds": {
-    "heading": "Building a Network of Expertise.",
+    "heading": "Expert advice. Practical business solutions.",
     "established": "December 2026",
     "founder": "Hassaan Yasir",
     "founderTitle": "CEO & Founder",
     "founderImage": "",
-    "summary": "QS Minds is a multidisciplinary business consultation and execution services network connecting vetted professionals across education, industrial marketing, IT, networking, software, and HSE career development.",
-    "vision": "To bridge strategic corporate advisory with hands-on technical and commercial execution—enabling industrial enterprises, training institutions, and growth-focused businesses to access specialised expertise without fragmented vendor management.",
+    "summary": "QS Minds connects businesses, entrepreneurs and investors with a multidisciplinary network of consultants and execution partners across education, HSE, IT, software and industrial marketing.",
+    "vision": "We bring together experienced professionals to help businesses make informed decisions, plan projects and connect with the right execution team.",
     "heroVideoUrl": "/assets/qs-minds-header-bg.mp4",
     "contact": {
       "email": "info@qsminds.com",
       "linkedinUrl": "https://www.linkedin.com/company/qs-minds",
       "linkedinLabel": "QS Minds LinkedIn",
-      "whatsappNumber": "+923000000000",
-      "whatsappDisplay": "+92 300 0000000",
+      "whatsappNumber": "+923039077703",
+      "whatsappDisplay": "+92 303 9077703",
       "instagramUrl": "",
       "facebookUrl": "",
       "websiteUrl": ""
@@ -22,42 +22,52 @@
       {
         "id": "mind-hassaan",
         "name": "Hassaan Yasir",
-        "role": "CEO & Founder",
-        "domain": "Industrial Marketing & Business Strategy",
-        "introduction": "Industrial marketing consultant and ITU Lahore graduate leading QS Minds across B2B positioning, trade exhibitions, and cross-border OEM growth.",
-        "portraitImage": "",
-        "linkedinUrl": "https://www.linkedin.com/in/hassaan-yasir-placeholder",
+        "role": "Founder & CEO",
+        "domain": "Industrial Marketing & Business Development",
+        "introduction": "Industrial marketer and Management & Technology graduate, connecting business strategy, B2B marketing and digital transformation.",
+        "portraitImage": "/assets/images/team/hassaan-yasir.webp",
+        "linkedinUrl": "https://www.linkedin.com/in/hassaan-yasir/",
         "initials": "HY"
       },
       {
         "id": "mind-2",
-        "name": "Co-Strategist · Industrial & Commercial",
-        "role": "Director of Commercial Advisory",
-        "domain": "B2B Growth & Institutional Outreach",
-        "introduction": "Specialising in industrial market development, corporate partnerships, and structured B2B client acquisition across manufacturing and education.",
-        "portraitImage": "",
+        "name": "Yasir Aziz Qureshi",
+        "role": "Education Business Consultant",
+        "domain": "Education & Institutional Business in Pakistan",
+        "introduction": "Advises on education-sector business development, institutional operations and growth opportunities.",
+        "portraitImage": "/assets/images/team/yasir-aziz-qureshi.webp",
         "linkedinUrl": "",
-        "initials": "CA"
-      },
-      {
-        "id": "mind-3",
-        "name": "Principal Lead · IT & Networking",
-        "role": "Head of Systems & Infrastructure",
-        "domain": "IT, Networking & Software Delivery",
-        "introduction": "Architecting reliable enterprise connectivity, workplace IT environments, and custom automation workflows tailored for industrial enterprises.",
-        "portraitImage": "",
-        "linkedinUrl": "",
-        "initials": "IT"
+        "initials": "YQ"
       },
       {
         "id": "mind-4",
-        "name": "Lead Specialist · HSE & Training",
-        "role": "Head of HSE & Career Development",
-        "domain": "QHSE Qualifications & Gulf Pathways",
-        "introduction": "Guiding institutional certification programs, occupational safety training frameworks, and Gulf-focused technical career readiness.",
+        "name": "Ammad Ahmed",
+        "role": "HSE Industrial Career Consultant",
+        "domain": "HSE, QHSE & Industrial Careers",
+        "introduction": "Supports professional development, industrial career pathways and workforce readiness.",
         "portraitImage": "",
         "linkedinUrl": "",
-        "initials": "HS"
+        "initials": "AA"
+      },
+      {
+        "id": "mind-3",
+        "name": "Nasir Aziz Qureshi",
+        "role": "IT & Networking Consultant",
+        "domain": "IT Infrastructure & Networking",
+        "introduction": "Advises businesses on practical information technology and networking solutions.",
+        "portraitImage": "",
+        "linkedinUrl": "",
+        "initials": "NQ"
+      },
+      {
+        "id": "mind-affan",
+        "name": "Affan Yasir",
+        "role": "Software Services",
+        "domain": "Software & Digital Solutions",
+        "introduction": "Supports software services and practical digital solutions for business requirements.",
+        "portraitImage": "",
+        "linkedinUrl": "",
+        "initials": "AY"
       }
     ],
     "areasOfExpertise": [

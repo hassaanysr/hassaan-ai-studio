@@ -32,6 +32,7 @@ export function usePageMeta({ title, description, keywords }: PageMetaOptions) {
     upsert('property','og:url',canonicalUrl);
     upsert('property','og:site_name',page?.label || 'Hassaan Yasir');
     upsert('property','og:type',canonicalPath==='/about'?'profile':'website');
+    upsert('name','twitter:card','summary');
     upsert('name','twitter:title',pageTitle);
     upsert('name','twitter:description',pageDescription);
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -39,6 +40,6 @@ export function usePageMeta({ title, description, keywords }: PageMetaOptions) {
     canonical.setAttribute('href', canonicalUrl);
     let schema = document.getElementById('page-structured-data');
     if (!schema) { schema = document.createElement('script'); schema.id='page-structured-data'; schema.setAttribute('type','application/ld+json'); document.head.appendChild(schema); }
-    schema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'WebPage',name:pageTitle,description:pageDescription,url:canonicalUrl, ...(page ? { mainEntity:{ '@type':page.schemaType,'@id':canonicalUrl+'#entity',name:page.label,url:canonicalUrl,description:pageDescription } } : {}) });
+    schema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'WebPage',name:pageTitle,description:pageDescription,url:canonicalUrl, ...(page ? { mainEntity:{ '@type':page.schemaType,'@id':canonicalUrl+'#entity',name:page.label,url:canonicalUrl,description:pageDescription,...(canonicalPath==='/about'?{jobTitle:'Industrial Marketing Consultant'}:canonicalPath==='/qs-minds'?{areaServed:'Pakistan'}:canonicalPath==='/'?{serviceType:'Industrial marketing and AI-assisted business solutions'}:{}) } } : {}) });
   }, [title, description, keywords, pathname]);
 }

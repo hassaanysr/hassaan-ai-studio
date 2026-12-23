@@ -1,3 +1,4 @@
+import { restoreTeamProfiles } from '../lib/teamProfiles';
 import {
   createContext,
   useCallback,
@@ -211,11 +212,7 @@ function normalizeBundle(
           ...DEFAULT_BUNDLE.partners.qsMinds.contact!,
           ...(rawPartners.qsMinds?.contact || {}),
         },
-        visionaryMinds:
-          rawPartners.qsMinds?.visionaryMinds &&
-          rawPartners.qsMinds.visionaryMinds.length > 0
-            ? rawPartners.qsMinds.visionaryMinds
-            : DEFAULT_BUNDLE.partners.qsMinds.visionaryMinds,
+        visionaryMinds: restoreTeamProfiles(rawPartners.qsMinds?.visionaryMinds),
       },
       marketedBrands:
         rawPartners.marketedBrands && rawPartners.marketedBrands.length > 0

@@ -4,13 +4,13 @@ import { useSiteContent } from '../context/SiteContentContext';
 
 const icons = { content: FileText, catalogue: BookOpen, audit: ChartNoAxesCombined, sales: MessageSquare };
 
-export function AIStudioTools({ full = false }: { full?: boolean }) {
+export function AIStudioTools({ full = false, compact = false }: { full?: boolean; compact?: boolean }) {
   const { content: { siteConfig } } = useSiteContent();
   const studio = siteConfig.sections!.aiStudio;
   const orderedTools = [...studio.tools].sort((a, b) => Number(b.id === 'audit') - Number(a.id === 'audit'));
   return (
-    <section aria-labelledby="studio-tools-heading" className="border-b border-slate-200 bg-[#F1F5F9] py-7 sm:py-10">
-      <div className="mx-auto max-w-[1050px] px-4 sm:px-6 ">
+    <section aria-labelledby="studio-tools-heading" className={compact ? "min-w-0" : "border-b border-slate-200 bg-[#F1F5F9] py-7 sm:py-10"}>
+      <div className={compact ? "min-w-0" : "mx-auto max-w-[1050px] px-4 sm:px-6"}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#2563EB]"><Cpu className="h-4 w-4" aria-hidden="true" />{studio.navLabel}</p>
@@ -18,7 +18,7 @@ export function AIStudioTools({ full = false }: { full?: boolean }) {
           </div>
           {!full && <Link to="/ai-studio" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#2563EB] hover:underline">{studio.exploreLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
         </div>
-        <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 xl:grid-cols-4">
           {orderedTools.map(tool => {
             const live = tool.id === "audit";
             const Icon = icons[tool.id as keyof typeof icons] || Cpu;

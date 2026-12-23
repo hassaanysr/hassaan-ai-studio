@@ -14,6 +14,7 @@ for (const [route, page] of Object.entries(pages)) {
   const entity = {"@type":page.schemaType,"@id":canonical+"#entity",name:page.label,url:canonical,description:page.description};
   if (page.schemaType === 'Service') entity.serviceType = 'Industrial marketing and AI-assisted business solutions';
   if (route === '/qs-minds') entity.areaServed = 'Pakistan';
+  if (route === '/about') entity.jobTitle = 'Industrial Marketing Consultant';
   const schema = {"@context":"https://schema.org","@type":"WebPage","name":page.title,"url":canonical,"description":page.description,"mainEntity":entity};
   const head = [
     '<title>'+escape(page.title)+'</title>',
@@ -31,8 +32,12 @@ for (const [route, page] of Object.entries(pages)) {
     '<meta name="twitter:description" content="'+escape(page.description)+'" />',
     '<script id="page-structured-data" type="application/ld+json">'+json(schema)+'</script>'
   ].join('\n    ');
+  const bodySections = (page.sections || []).map(section =>
+    '<section><h2>'+escape(section.title)+'</h2><p>'+escape(section.description)+'</p>'+
+    (section.links || []).map(link=>'<p><a href="'+escape(link.href)+'">'+escape(link.label)+'</a></p>').join('')+'</section>'
+  ).join('');
   const html = template.replace(/<!-- seo:start -->[\s\S]*?<!-- seo:end -->/, head)
-    .replace('<div id="root"></div>', '<div id="root"><main style="max-width:70rem;margin:2rem auto;padding:1rem"><h1>'+escape(page.label)+'</h1><p>'+escape(page.description)+'</p><nav aria-label="Website sections"><ul>'+routeLinks+'</ul></nav></main></div>');
+    .replace('<div id="root"></div>', '<div id="root"><main style="max-width:70rem;margin:2rem auto;padding:1rem"><h1>'+escape(page.label)+'</h1><p>'+escape(page.description)+'</p>'+bodySections+'<nav aria-label="Website sections"><ul>'+routeLinks+'</ul></nav></main></div>');
   const destination = route === '/' ? 'dist/index.html' : path.join('dist', route.slice(1), 'index.html');
   fs.mkdirSync(path.dirname(destination), {recursive:true});
   fs.writeFileSync(destination, html);
