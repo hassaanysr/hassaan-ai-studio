@@ -28,6 +28,10 @@ export interface SiteSectionsContent {
     productName: string;
     heroHeadline: string;
     heroIntro: string;
+    missionHeadline: string;
+    missionIntro: string;
+    collaborationIntro: string;
+    collaborationCta: string;
     assessmentHeading: string;
     assessmentDescription: string;
     assessmentCta: string;

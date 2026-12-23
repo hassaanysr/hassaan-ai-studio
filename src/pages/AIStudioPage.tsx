@@ -7,6 +7,7 @@ import { CompactDisclosure } from '../components/CompactDisclosure';
 import { LogoProofCarousel } from '../components/LogoProofCarousel';
 import { HeroPortfolioSlideshow } from '../components/HeroPortfolioSlideshow';
 import { PageShell, PageSection, pagePanel, pagePrimary, pageSecondary } from '../components/PageShell';
+import { studioCollaborationHref } from '../lib/studioCollaboration';
 
 const sections=[
   {id:'studio-intro',label:'Introduction',Icon:Cpu},
@@ -33,9 +34,10 @@ export function AIStudioPage() {
   return <PageShell sections={sections} ctaLabel="Get started" ctaTarget="studio-contact">
     <section id="studio-intro" tabIndex={-1} className="studio-premium-surface scroll-mt-36 overflow-hidden rounded-2xl p-5 text-white sm:p-8 lg:scroll-mt-24">
       <p className="text-sm font-semibold text-blue-200"><Cpu className="mr-1 inline h-4 w-4" aria-hidden="true"/>{studio.productName}</p>
-      <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{studio.heroHeadline}</h1>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">{studio.heroIntro}</p>
-      <div className="mt-5 flex flex-wrap gap-2"><Link to="/ai-studio/assessment" className={pagePrimary}>{studio.assessmentCta}<ArrowRight className="h-4 w-4"/></Link><Link to="/contact?from=studio" className={pageSecondary}>{studio.proposalLabel}</Link></div>
+      <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">{studio.missionHeadline}</h1>
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">{studio.missionIntro}</p>
+      <p className="mt-3 max-w-xl border-l-2 border-blue-300 pl-3 text-sm font-medium leading-relaxed text-white sm:text-base">{studio.collaborationIntro}</p>
+      <div className="mt-5 flex flex-wrap gap-2"><Link to={studioCollaborationHref} className={pagePrimary}>{studio.collaborationCta}<ArrowRight className="h-4 w-4" aria-hidden="true"/></Link><Link to="/ai-studio/assessment" className={pageSecondary}>{studio.assessmentCta}</Link><Link to="/contact?from=studio" className="inline-flex min-h-11 items-center rounded-xl border border-white/40 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">{studio.proposalLabel}</Link></div>
       <p className="mt-3 text-xs text-blue-200">Free business self-assessment · No sign-in required</p>
     </section>
     <PageSection id="industrial-markets" title="Built for industrial businesses">
@@ -52,6 +54,6 @@ export function AIStudioPage() {
       <div className="grid gap-2 sm:grid-cols-3">{[{Icon:ClipboardCheck,title:'Assess',label:'Identify marketing and sales gaps.'},{Icon:FileText,title:'Plan',label:'Get a practical project brief.'},{Icon:Target,title:'Execute',label:'Request support for your priorities.'}].map(({Icon,title,label})=><article key={title} className="rounded-xl bg-slate-50 p-4"><Icon className="h-5 w-5 text-blue-600"/><h3 className="mt-2 font-semibold text-[#081629]">{title}</h3><p className="mt-1 text-sm text-slate-600">{label}</p></article>)}</div>
       <div className="mt-3"><CompactDisclosure title={servicePage.processHeading}><div className="grid gap-3 sm:grid-cols-2">{servicePage.processSteps.map(step=><article key={step.step} className="rounded-lg bg-slate-50 p-3"><h3 className="font-semibold text-[#081629]">{step.title}</h3><p className="mt-1 text-sm text-slate-600">{step.description}</p></article>)}</div></CompactDisclosure></div>
     </PageSection>
-    <section id="studio-contact" tabIndex={-1} className="scroll-mt-36 rounded-2xl bg-[#081629] p-5 text-white sm:p-7 lg:scroll-mt-24"><h2 className="font-display text-2xl font-bold">Ready to grow your industrial business?</h2><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">Start with a free assessment or tell us what your business needs. We can discuss the right scope before any paid work begins.</p><div className="mt-4 flex flex-wrap gap-2"><Link to="/ai-studio/assessment" className={pagePrimary}>{studio.assessmentCta}<ArrowRight className="h-4 w-4"/></Link><Link to="/contact?from=studio" className={pageSecondary}>{studio.proposalLabel}</Link></div></section>
+    <section id="studio-contact" tabIndex={-1} className="scroll-mt-36 rounded-2xl bg-[#081629] p-5 text-white sm:p-7 lg:scroll-mt-24"><h2 className="font-display text-2xl font-bold text-white">Ready to grow your industrial business?</h2><p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">Start with a free assessment or tell us what your business needs. We can discuss the right scope before any paid work begins.</p><div className="mt-4 flex flex-wrap gap-2"><Link to="/ai-studio/assessment" className={pagePrimary}>{studio.assessmentCta}<ArrowRight className="h-4 w-4"/></Link><Link to="/contact?from=studio" className={pageSecondary}>{studio.proposalLabel}</Link></div></section>
   </PageShell>;
 }

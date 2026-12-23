@@ -29,7 +29,8 @@ export function PageSectionsEditor({
         <div className="grid gap-4 sm:grid-cols-2">
           {([
             ['navLabel', 'Navigation label'], ['productName', 'Product brand name'],
-            ['heroHeadline', 'Landing headline'], ['heroIntro', 'Landing introduction'],
+            ['missionHeadline', 'Mission headline'], ['missionIntro', 'Mission introduction'],
+            ['collaborationIntro', 'Invitation to collaborate'], ['collaborationCta', 'Collaboration button'],
             ['assessmentHeading', 'Assessment heading'], ['assessmentDescription', 'Assessment description'],
             ['assessmentCta', 'Assessment button'], ['heading', 'AI Studio page heading'],
             ['description', 'Page description'], ['exploreLabel', 'Explore button'],

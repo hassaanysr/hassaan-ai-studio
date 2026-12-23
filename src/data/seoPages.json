@@ -7,6 +7,16 @@
     "schemaType": "Service",
     "sections": [
       {
+        "title": "Join our industrial AI mission",
+        "description": "Our ambition is to create a dedicated AI-powered studio for industrial marketing, translating technical expertise into compelling sales-ready content. Industrial marketers are invited to collaborate.",
+        "links": [
+          {
+            "href": "/contact?from=studio&service=AI%20Studio%20%E2%80%94%20Collaborator%20Interest",
+            "label": "Join the Industrial AI Studio mission"
+          }
+        ]
+      },
+      {
         "title": "Industrial business marketing services",
         "description": "Technical product catalogues, trade exhibition campaigns, corporate branding, B2B digital marketing and buyer enquiries for manufacturers and machinery suppliers."
       },

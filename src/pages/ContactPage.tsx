@@ -18,6 +18,7 @@ import { sanitizeSafeUrl } from '../lib/mediaUtils';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { ConfirmActionModal } from '../components/ConfirmActionModal';
 import { BUSINESS_ASSESSMENT_SERVICE } from '../lib/businessAssessment';
+import { STUDIO_COLLABORATION_SERVICE } from '../lib/studioCollaboration';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 
 export function ContactPage() {
@@ -38,6 +39,7 @@ export function ContactPage() {
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [requiredService, setRequiredService] = useState(initialService);
+  const isCollaboration = requiredService === STUDIO_COLLABORATION_SERVICE;
   const [budget, setBudget] = useState('');
   const [description, setDescription] = useState(assessmentBrief);
   const [validationError, setValidationError] = useState('');
@@ -81,9 +83,9 @@ export function ContactPage() {
 
   const validateForm = () => {
     setValidationError('');
-    if (!fullName.trim() || !companyName.trim() || !email.trim() || !description.trim()) {
+    if (!fullName.trim() || (!isCollaboration && !companyName.trim()) || !email.trim() || !description.trim()) {
       setValidationError(
-        'Please complete your full name, company name, email address, and project description.'
+        isCollaboration ? 'Please enter your name, email and a short introduction.' : 'Please complete your full name, company name, email address, and project description.'
       );
       return false;
     }
@@ -161,10 +163,10 @@ export function ContactPage() {
             {isStudioInquiry ? 'Industrial AI Studio' : 'Hassaan Yasir'}
           </p>
           <h1 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-[#0B1930] [text-wrap:balance] sm:text-4xl lg:text-5xl">
-            {isStudioInquiry ? 'Let’s discuss your business project.' : contactCopy.headline}
+            {isCollaboration ? 'Join the Industrial AI Studio mission.' : isStudioInquiry ? 'Let’s discuss your business project.' : contactCopy.headline}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155]">
-            {isStudioInquiry ? 'Tell us what you need. We’ll use your brief to discuss the right solution.' : siteConfig.availabilityNotice}
+            {isCollaboration ? 'Introduce yourself and tell us how you would like to contribute to industrial marketing and AI-powered content.' : isStudioInquiry ? 'Tell us what you need. We’ll use your brief to discuss the right solution.' : siteConfig.availabilityNotice}
           </p>
         </div>
       </section>
@@ -177,10 +179,10 @@ export function ContactPage() {
             <div className="lg:col-span-7">
               <div className="border border-slate-200 bg-white p-4 sm:p-6">
                 <h2 className="font-display text-xl font-bold text-[#0B1930]">
-                  {contactCopy.formHeading}
+                  {isCollaboration ? 'Register your interest' : contactCopy.formHeading}
                 </h2>
                 <p className="mt-2 text-sm text-[#334155]">
-                  {contactCopy.formDescription}
+                  {isCollaboration ? 'Share your experience, interests or ideas. This is an invitation to explore collaboration, not a job offer.' : contactCopy.formDescription}
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -208,12 +210,12 @@ export function ContactPage() {
                         htmlFor="company-name"
                         className="block text-xs font-semibold text-[#0B1930]"
                       >
-                        Company Name <span className="text-[#2563EB]">*</span>
+                        Company Name {isCollaboration ? "(Optional)" : <span className="text-[#2563EB]">*</span>}
                       </label>
                       <input
                         id="company-name"
                         type="text"
-                        required
+                        required={!isCollaboration}
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
                         placeholder="Organisation or company"
@@ -259,7 +261,7 @@ export function ContactPage() {
                             {service.title}
                           </option>
                         ))}
-                        {isStudioInquiry && <><option value={BUSINESS_ASSESSMENT_SERVICE}>{BUSINESS_ASSESSMENT_SERVICE}</option>
+                        {isStudioInquiry && <><option value={STUDIO_COLLABORATION_SERVICE}>{STUDIO_COLLABORATION_SERVICE}</option><option value={BUSINESS_ASSESSMENT_SERVICE}>{BUSINESS_ASSESSMENT_SERVICE}</option>
                         {siteConfig.sections!.aiStudio.tools.map(tool => <option key={tool.id} value={'AI Studio — ' + tool.title}>{'AI Studio — ' + tool.title}</option>)}</>}
                         <option value="General Executive Consultation">
                           General Executive Consultation
@@ -268,7 +270,7 @@ export function ContactPage() {
                     </div>
                   </div>
 
-                  <div>
+                  {!isCollaboration && <div>
                     <label
                       htmlFor="project-budget"
                       className="block text-xs font-semibold text-[#0B1930]"
@@ -283,14 +285,14 @@ export function ContactPage() {
                       placeholder="e.g., Scope-based / Retainer / International Project"
                       className="mt-1.5 h-11 w-full rounded-sm border border-slate-300 px-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                     />
-                  </div>
+                  </div>}
 
                   <div>
                     <label
                       htmlFor="project-description"
                       className="block text-xs font-semibold text-[#0B1930]"
                     >
-                      Project Description <span className="text-[#2563EB]">*</span>
+                      {isCollaboration ? "Your introduction and interests" : "Project Description"} <span className="text-[#2563EB]">*</span>
                     </label>
                     <textarea
                       id="project-description"
@@ -298,7 +300,7 @@ export function ContactPage() {
                       rows={5}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Outline your product lines, exhibition dates, target market, or consulting objectives..."
+                      placeholder={isCollaboration ? "Tell us about your experience, ideas and areas of interest..." : "Outline your product lines, exhibition dates, target market, or consulting objectives..."}
                       className="mt-1.5 w-full rounded-sm border border-slate-300 p-3.5 text-base sm:text-sm text-[#0B1930] placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none"
                     />
                   </div>

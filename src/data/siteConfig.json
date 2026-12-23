@@ -95,7 +95,11 @@
           "title": "B2B Sales Assistant",
           "description": "Prepare outreach messages, follow-ups and sales briefs for industrial customers."
         }
-      ]
+      ],
+      "missionHeadline": "Turning industrial expertise into sales-ready content.",
+      "missionIntro": "Our mission is to build a world-first AI-powered studio dedicated to industrial marketing, transforming complex technical information into clear, compelling and sales-ready content.",
+      "collaborationIntro": "We invite like-minded industrial marketers to collaborate, share their expertise and help shape the future of industrial marketing.",
+      "collaborationCta": "Join the mission"
     },
     "home": {
       "servicesEyebrow": "Client Capabilities & Freelance Sprints",
