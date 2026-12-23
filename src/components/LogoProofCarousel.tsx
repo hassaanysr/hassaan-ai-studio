@@ -15,11 +15,11 @@ function LogoImage({ item }: { item: ProofLogo }) {
     <span className="text-center text-sm font-bold leading-tight text-[#0B1930]">{item.name}</span>;
 }
 
-export function LogoProofCarousel({ mode }: { mode: ProofMode }) {
+export function LogoProofCarousel({ mode, collection, compact = false }: { mode: ProofMode; collection?: 'trusted' | 'marketed'; compact?: boolean }) {
   const { content: { partners } } = useSiteContent();
   const { pathname, hash } = useLocation();
-  const items = proofLogos(partners, mode);
-  const heading = mode === 'personal' ? (partners.trustedByHeading || 'Work trusted by teams at') : mode === 'industrial' ? 'Experience marketing world-class industries' : 'Our business partners';
+  const items: ProofLogo[] = collection === 'trusted' ? (partners.trustedLogos || []) : collection === 'marketed' ? (partners.marketedBrands || []) : proofLogos(partners, mode);
+  const heading = collection === 'marketed' ? 'Marketed brands' : mode === 'personal' ? (partners.trustedByHeading || 'Work trusted by teams at') : mode === 'industrial' ? 'Experience marketing world-class industries' : 'Our business partners';
   const description = mode === 'industrial' ? 'Industrial marketing experience behind the studio — machinery, manufacturing and OEM brands.' : mode === 'partners' ? 'Independent businesses working with QS Minds.' : undefined;
   const [playing, setPlaying] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const details = useRef<HTMLDetailsElement>(null);
@@ -32,13 +32,13 @@ export function LogoProofCarousel({ mode }: { mode: ProofMode }) {
     const id = window.setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ block: 'center' }), 150);
     return () => window.clearTimeout(id);
   }, [targetId, items.length]);
-  if (!items.length) return null;
+  if (!items.length) return compact ? <h2 className="font-display text-xl font-bold text-[#081629]">{heading}</h2> : null;
   const repeats = items.length === 1 ? 1 : Math.max(1, Math.ceil(8 / items.length));
   const row = Array.from({length: repeats}, () => items).flat();
   function target(item: ProofLogo) { return brandWebsite(item) || pathname + '#' + brandAnchor(item); }
   return (
-    <section aria-label={heading} className="border-b border-slate-200 bg-[#F8FAFC] py-5 sm:py-7">
-      <div className="mx-auto max-w-[1050px] px-4 sm:px-6">
+    <section aria-label={heading} className={compact ? 'min-w-0' : 'border-b border-slate-200 bg-[#F8FAFC] py-5 sm:py-7'}>
+      <div className={compact ? 'min-w-0' : 'mx-auto max-w-[1050px] px-4 sm:px-6'}>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0"><h2 className="font-display text-lg font-bold tracking-tight text-[#081629] sm:text-xl">{heading}</h2>{description && <p className="mt-1 text-xs leading-relaxed text-slate-600">{description}</p>}</div>
           {items.length > 1 && <button type="button" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#2563EB] hover:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]" aria-label={playing ? 'Pause logo slideshow' : 'Play logo slideshow'} onClick={() => setPlaying(p => !p)}>{playing ? <><Pause className="h-4 w-4" />Pause</> : <><Play className="h-4 w-4" />Play</>}</button>}

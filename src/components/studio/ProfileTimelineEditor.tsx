@@ -21,6 +21,18 @@ export function ProfileTimelineEditor({
 
   return (
     <div className="space-y-8">
+      <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+        <h2 className="font-display text-lg font-bold text-[#0B1930]">Lifestyle &amp; personal social profiles</h2>
+        <label className="block text-sm font-semibold">Beyond work
+          <textarea className="mt-2 w-full rounded-lg border border-slate-300 p-3 text-sm" rows={3} value={profile.lifestyle || ''} onChange={e => onChange({ ...profile, lifestyle: e.target.value })} />
+        </label>
+        {(profile.socialProfiles || []).map((item, index) => <div key={index} className="grid gap-2 sm:grid-cols-[1fr_2fr_auto]">
+          <input aria-label="Social platform" placeholder="Platform name" className="min-w-0 rounded-lg border border-slate-300 p-2 text-sm" value={item.label} onChange={e => onChange({ ...profile, socialProfiles: (profile.socialProfiles || []).map((entry, i) => i === index ? { ...entry, label: e.target.value } : entry) })} />
+          <input aria-label="Social profile URL" placeholder="https://..." className="min-w-0 rounded-lg border border-slate-300 p-2 text-sm" value={item.url} onChange={e => onChange({ ...profile, socialProfiles: (profile.socialProfiles || []).map((entry, i) => i === index ? { ...entry, url: e.target.value } : entry) })} />
+          <button type="button" aria-label="Remove social profile" className="min-h-11 rounded-lg border border-slate-200 px-3 text-red-600" onClick={() => onChange({ ...profile, socialProfiles: (profile.socialProfiles || []).filter((_, i) => i !== index) })}><Trash2 className="h-4 w-4"/></button>
+        </div>)}
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-[#2563EB]" onClick={() => onChange({ ...profile, socialProfiles: [...(profile.socialProfiles || []), { label: '', url: '' }] })}><Plus className="h-4 w-4"/>Add social profile</button>
+      </section>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Media Slots */}
         <div className="space-y-6 lg:col-span-5">
@@ -759,3 +771,4 @@ export function ProfileTimelineEditor({
     </div>
   );
 }
+

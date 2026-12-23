@@ -225,6 +225,8 @@ export interface ProfileData {
   cvLabel: string;
   achievements: AchievementStat[];
   aboutSummary: string[];
+  lifestyle?: string;
+  socialProfiles?: Array<{ label: string; url: string }>;
   timeline: TimelineEntry[];
 }
 
